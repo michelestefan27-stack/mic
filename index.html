@@ -328,13 +328,16 @@ form .btn{justify-self:start}
       <div><a href="mailto:michele.stefan@steconsult.it">michele.stefan@steconsult.it</a></div>
     </div>
   </div>
-  <form id="f">
-    <label for="n">Nome e cognome<input id="n" name="n" required autocomplete="name"></label>
-    <label for="a">Azienda<input id="a" name="a" autocomplete="organization"></label>
-    <label for="e">Email<input id="e" name="e" type="email" required autocomplete="email"></label>
-    <label for="t">Area di interesse<select id="t" name="t"><option>Due diligence dell'azienda</option><option>Vendite e rete commerciale</option><option>Analisi di mercato e concorrenti</option><option>Organizzazione e processi</option><option>Controllo di gestione</option><option>Digitalizzazione e I.A.</option><option>Affiancamento continuativo</option></select></label>
-    <label for="m">Messaggio<textarea id="m" name="m" placeholder="Settore, numero di persone, cosa vorresti migliorare"></textarea></label>
-    <button class="btn" type="submit">Prepara la richiesta</button>
+  <form id="f" name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="contatti">
+    <p hidden><label>Non compilare<input name="bot-field"></label></p>
+    <label for="n">Nome e cognome<input id="n" name="nome" required autocomplete="name"></label>
+    <label for="a">Azienda<input id="a" name="azienda" autocomplete="organization"></label>
+    <label for="ph">Telefono<input id="ph" name="telefono" type="tel" autocomplete="tel"></label>
+    <label for="e">Email<input id="e" name="email" type="email" required autocomplete="email"></label>
+    <label for="t">Area di interesse<select id="t" name="area"><option>Due diligence dell'azienda</option><option>Vendite e rete commerciale</option><option>Analisi di mercato e concorrenti</option><option>Organizzazione e processi</option><option>Controllo di gestione</option><option>Digitalizzazione e I.A.</option><option>Affiancamento continuativo</option></select></label>
+    <label for="m">Messaggio<textarea id="m" name="messaggio" placeholder="Settore, numero di persone, cosa vorresti migliorare"></textarea></label>
+    <button class="btn" type="submit">Invia la richiesta</button>
     <div id="ok" role="status"></div>
   </form>
 </div></section>
@@ -431,14 +434,19 @@ const faq=[
 document.getElementById('faqs').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
 const f=document.getElementById('f'),ok=document.getElementById('ok');
-f.addEventListener('submit',e=>{
+f.addEventListener('submit',async e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- const body=`Nome: ${v('n')}\nAzienda: ${v('a')}\nEmail: ${v('e')}\nArea: ${v('t')}\n\n${v('m')}`;
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});sent=r.ok;}catch(err){}
+ btn.disabled=false;ok.style.display='block';
+ if(sent){ok.textContent='Grazie, richiesta ricevuta. Ti ricontatto al più presto.';f.reset();return;}
+ const body=`Nome: ${v('n')}\nAzienda: ${v('a')}\nTelefono: ${v('ph')}\nEmail: ${v('e')}\nArea: ${v('t')}\n\n${v('m')}`;
  const a=document.createElement('a');
  a.href='mailto:michele.stefan@steconsult.it?subject='+encodeURIComponent('Richiesta consulenza – '+(v('a')||v('n')))+'&body='+encodeURIComponent(body);
  a.textContent='Apri la mail già compilata';a.style.color='#d3f36b';
- ok.style.display='block';ok.textContent='Richiesta pronta. ';
+ ok.textContent='Invio non riuscito. ';
  ok.append(a,' oppure scrivi a michele.stefan@steconsult.it o chiama il +39 347 962 8245.');
 });
 }
