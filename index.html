@@ -320,6 +320,14 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .who{list-style:none;padding:0;margin:26px 0 0}
 .who li{padding:12px 0;border-top:1px solid var(--rule);font-size:16px}
 .who li b{font-weight:600}
+.gap{grid-column:1/-1;background:var(--dark);color:#fff;padding:clamp(24px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:8px}
+.gap h3{font-size:clamp(22px,2.2vw,28px);line-height:1.2;margin:0}
+.gap h3 em{font-style:normal;color:var(--lime)}
+.gap p{color:#c9d3d7;margin:0 0 12px}
+.gap ul{list-style:none;margin:0;padding:0}
+.gap li{padding:9px 0;border-top:1px solid rgba(255,255,255,.16);font-size:15px;color:#dfe5e7}
+.gap .cta{display:inline-block;margin-top:14px;background:var(--lime);color:#141b1f;padding:10px 16px;font-weight:600;text-decoration:none}
+@media(max-width:900px){.gap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.ma .cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.phases{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -327,7 +335,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
   <div>
     <div class="kick">M&amp;A e ristrutturazioni</div>
     <h2>Acquisizioni e rilanci.<em>In squadra con fondi e investitori.</em></h2>
-    <p class="lead">Con il mio team affianco fondi, investitori e imprenditori nelle operazioni straordinarie: acquisizioni, cessioni e soprattutto ristrutturazioni aziendali. Io porto la lettura industriale e commerciale dell'azienda; i professionisti del team coprono finanza, fiscale e legale.</p>
+    <p class="lead">Con il mio team affianco fondi, family office e investitori nelle operazioni straordinarie: acquisizioni, cessioni e soprattutto ristrutturazioni aziendali. Io porto la lettura industriale e commerciale dell'azienda; i professionisti del team coprono finanza, fiscale e legale.</p>
     <ul class="who">
       <li><b>Fondi di private equity e di ristrutturazione</b>, che cercano una lettura operativa dell'azienda prima e dopo l'ingresso</li>
       <li><b>Family office e investitori</b> che valutano di entrare nel capitale di una PMI</li>
@@ -340,6 +348,22 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
     <li><div class="tag">Il rilancio</div><h3>Ristrutturazione e turnaround</h3><p>Margini, costi, cassa, efficienza e organizzazione: gli interventi per rimettere l'azienda in equilibrio, seguiti in azienda anche come temporary manager.</p></li>
     <li><div class="tag">Dopo</div><h3>Integrazione, crescita o uscita</h3><p>Integrazione con altre aziende del gruppo, sviluppo commerciale e preparazione alla cessione, con numeri chiari per chi compra.</p></li>
   </ol>
+  <div class="gap">
+    <div>
+      <div class="kick" style="color:#c4ced2">Dopo l'acquisizione</div>
+      <h3>Si compra l'azienda.<em> Poi manca la squadra per portarla dove la nuova proprietà vuole arrivare.</em></h3>
+    </div>
+    <div>
+      <p>Succede spesso: l'operazione si chiude, ma il management che c'è non basta per il nuovo piano, o il fondatore esce e lascia un vuoto. Con il mio team siamo pronti a prendere nuovi incarichi, al fianco del management esistente o al suo posto per il tempo necessario.</p>
+      <ul>
+        <li>Direzione generale e operativa ad interim</li>
+        <li>Sviluppo commerciale e costruzione della rete di vendita</li>
+        <li>Efficienza, produttività e controllo di gestione</li>
+        <li>Integrazione con le altre aziende del gruppo</li>
+      </ul>
+      <a class="cta" href="#prenota">Parliamo di un incarico</a>
+    </div>
+  </div>
 </div></section>
 
 <section class="band forms" id="formule"><div class="in">
