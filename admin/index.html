@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CRM lead · Steconsult</title>
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f4f5;--card:#fff;--ink:#141b1f;--mute:#5c676d;--rule:#dfe4e6;--dark:#1f2c33;--dark2:#142026;--lime:#d3f36b;--lime2:#5d7a00;--red:#b3261e;--amber:#9a6400}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter Tight",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hide{display:none!important}
+.btn{border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:500}
+.btn:hover{border-color:#9aa6ab}
+.btn.pri{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--dark);font-weight:600}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.danger{color:var(--red)}
+input,select,textarea{border:1px solid var(--rule);border-radius:10px;padding:8px 11px;background:#fff;width:100%}
+textarea{resize:vertical;min-height:70px}
+label{font-size:12px;color:var(--mute);display:block;margin:0 0 4px}
+/* accesso */
+#gate{min-height:100vh;display:grid;place-items:center;background:var(--dark2);padding:20px}
+.gate{background:var(--dark);color:#eef2f3;border-radius:18px;padding:34px;width:min(400px,100%)}
+.gate h1{margin:0 0 4px;font-size:24px}
+.gate p{color:#a3afb4;margin:0 0 22px;font-size:14px}
+.gate input{background:#142026;border-color:#33424a;color:#fff;margin-bottom:12px}
+.gate .err{color:#ffb4ab;font-size:13px;min-height:18px;margin-bottom:8px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo b{color:var(--lime)}
+/* app */
+header{background:var(--dark);color:#fff;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header .sp{flex:1}
+header .btn{background:transparent;color:#fff;border-color:#33424a}
+header .btn.lime{background:var(--lime);color:var(--dark);border-color:var(--lime)}
+main{padding:20px 22px 60px;max-width:1500px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.kpi small{color:var(--mute);font-size:12px}
+.kpi div{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.kpi.alert div{color:var(--red)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input{max-width:280px}
+.bar select{width:auto}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:8px 14px}
+.seg button.on{background:var(--dark);color:#fff}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500;background:#fafbfb}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#f8faf0}
+td .sub{color:var(--mute);font-size:13px}
+.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:#eef1f2;white-space:nowrap}
+.st-Nuovo{background:var(--lime);color:var(--dark)}
+.st-Contattato{background:#e3ecf7;color:#163e6b}
+.st-Call.fissata,.st-Callfissata{background:#efe6fb;color:#45207a}
+.st-Proposta{background:#fdf0d6;color:#6b4500}
+.st-Cliente{background:#dff3e4;color:#14532d}
+.st-Perso{background:#f1f1f1;color:#666}
+.due{color:var(--red);font-weight:500}
+.empty{padding:50px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--rule);border-radius:14px}
+/* pipeline */
+.kanban{display:grid;grid-template-columns:repeat(6,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}
+.col{background:#e9edee;border-radius:14px;padding:10px;min-height:300px}
+.col h3{margin:2px 4px 10px;font-size:13px;display:flex;justify-content:space-between}
+.col.over{outline:2px dashed var(--lime2)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:grab}
+.card b{display:block}
+.card .sub{color:var(--mute);font-size:12.5px}
+/* scheda */
+#drawer{position:fixed;inset:0;background:rgba(20,32,38,.45);display:flex;justify-content:flex-end;z-index:20}
+.panel{background:var(--bg);width:min(720px,100%);height:100%;overflow:auto;padding:22px 24px 60px}
+.panel h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin-top:14px}
+.box h4{margin:0 0 10px;font-size:14px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quick a{text-decoration:none}
+.chips span{display:inline-block;background:#eef1f2;border-radius:8px;padding:4px 8px;margin:0 6px 6px 0;font-size:13px}
+.answers{white-space:pre-wrap;font-size:13.5px;color:#2c363b;max-height:260px;overflow:auto}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{border-left:2px solid var(--rule);padding:0 0 12px 14px;position:relative}
+.tl li:before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--lime2)}
+.tl li.sistema:before{background:#b8c2c6}
+.tl small{color:var(--mute)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:10px;z-index:40}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.hm{display:none}main{padding:14px}}
+</style>
+</head>
+<body>
+
+<div id="gate" class="hide">
+  <div class="gate">
+    <div class="logo">Steconsult<b>.</b></div>
+    <h1 id="gTitle" style="margin-top:18px">Area riservata</h1>
+    <p id="gSub">CRM lead. Accesso solo per Michele Stefan.</p>
+    <form id="gForm" autocomplete="on">
+      <input type="text" name="username" value="michele" autocomplete="username" hidden>
+      <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
+      <input type="password" id="pw2" class="hide" placeholder="Ripeti la password" autocomplete="new-password">
+      <div class="err" id="gErr"></div>
+      <button class="btn lime" style="width:100%" id="gBtn">Entra</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <header>
+    <div class="logo">Steconsult<b>.</b> <span style="font-weight:500;color:#a3afb4;font-size:15px">CRM lead</span></div>
+    <div class="sp"></div>
+    <button class="btn lime" id="bNew">+ Nuovo lead</button>
+    <button class="btn" id="bImp">Importa contatti Meta</button>
+    <button class="btn hm" id="bExp">Esporta CSV</button>
+    <button class="btn hm" id="bPw">Password</button>
+    <button class="btn" id="bOut">Esci</button>
+    <input type="file" id="fImp" accept=".csv,.tsv,.txt" hidden>
+  </header>
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <div class="bar">
+      <div class="seg"><button data-v="lista" class="on">Lista</button><button data-v="pipeline">Pipeline</button></div>
+      <input id="q" placeholder="Cerca nome, azienda, email…">
+      <select id="fSt"><option value="">Tutti gli stati</option></select>
+      <select id="fFo"><option value="">Tutte le fonti</option></select>
+      <label style="display:flex;gap:6px;align-items:center;margin:0;font-size:14px;color:var(--ink)"><input type="checkbox" id="fDue" style="width:auto"> Solo azioni da fare</label>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div id="drawer" class="hide"><div class="panel" id="panel"></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let LEADS=[],STATI=["Nuovo","Contattato","Call fissata","Proposta","Cliente","Perso"],VIEW="lista",CUR=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtD=t=>t?new Date(t).toLocaleDateString("it-IT",{day:"2-digit",month:"short",year:"2-digit"}):"";
+const fmtDT=t=>t?new Date(t).toLocaleString("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+const eur=n=>(Number(n)||0).toLocaleString("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+const today=()=>new Date().toISOString().slice(0,10);
+const stc=s=>"pill st-"+String(s).replace(/\s/g,"");
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+async function api(p,o={}){const r=await fetch("/api/"+p,{method:o.method||"GET",headers:{"content-type":"application/json"},body:o.body?JSON.stringify(o.body):undefined,credentials:"same-origin"});let j={};try{j=await r.json()}catch{}if(r.status===401&&p!=="login"&&p!=="password"){showGate(true);throw new Error("auth")}if(!r.ok)throw new Error(j.errore||("Errore "+r.status));return j}
+
+/* ---------- accesso ---------- */
+let MODE="login";
+const codice=(location.hash.match(/attiva=([\w-]+)/)||[])[1];
+async function boot(){
+  let me={};try{me=await api("me")}catch(e){}
+  if(me.loggato)return start();
+  if(!me.configurato&&codice){MODE="setup";$("#gTitle").textContent="Scegli la tua password";$("#gSub").textContent="Primo accesso: scegli una password di almeno 10 caratteri. Solo tu la conosci.";$("#pw2").classList.remove("hide");$("#pw").autocomplete="new-password";$("#gBtn").textContent="Attiva accesso"}
+  else if(!me.configurato){$("#gSub").textContent="L'accesso non è ancora attivo: usa il link di attivazione.";$("#gForm").classList.add("hide")}
+  showGate(true)
+}
+function showGate(on){$("#gate").classList.toggle("hide",!on);$("#app").classList.toggle("hide",on);if(on)$("#pw").focus()}
+$("#gForm").onsubmit=async e=>{e.preventDefault();$("#gErr").textContent="";
+  try{
+    if(MODE==="setup"){if($("#pw").value!==$("#pw2").value)throw new Error("Le due password non coincidono.");await api("setup",{method:"POST",body:{codice,password:$("#pw").value}});history.replaceState(null,"",location.pathname)}
+    else await api("login",{method:"POST",body:{password:$("#pw").value}});
+    $("#pw").value="";$("#pw2").value="";start()
+  }catch(err){$("#gErr").textContent=err.message}
+};
+$("#bOut").onclick=async()=>{await api("logout",{method:"POST"});location.reload()};
+$("#bPw").onclick=()=>openPw();
+
+/* ---------- dati ---------- */
+async function start(){showGate(false);await load()}
+async function load(){const j=await api("leads");LEADS=j.leads;STATI=j.stati;fillFilters();render()}
+function fillFilters(){
+  const st=$("#fSt"),v=st.value;st.innerHTML='<option value="">Tutti gli stati</option>'+STATI.map(s=>`<option>${s}</option>`).join("");st.value=v;
+  const fo=$("#fFo"),w=fo.value,fonti=[...new Set(LEADS.map(l=>l.fonte))].sort();fo.innerHTML='<option value="">Tutte le fonti</option>'+fonti.map(s=>`<option>${esc(s)}</option>`).join("");fo.value=w;
+}
+function filtered(){
+  const q=$("#q").value.trim().toLowerCase(),st=$("#fSt").value,fo=$("#fFo").value,due=$("#fDue").checked,t=today();
+  return LEADS.filter(l=>(!q||[l.nome,l.azienda,l.email,l.telefono,l.citta].join(" ").toLowerCase().includes(q))&&(!st||l.stato===st)&&(!fo||l.fonte===fo)&&(!due||(l.prossima&&l.prossima<=t&&!["Cliente","Perso"].includes(l.stato))))
+}
+function kpis(){
+  const t=today(),aperti=LEADS.filter(l=>!["Cliente","Perso"].includes(l.stato));
+  const sett=LEADS.filter(l=>Date.now()-new Date(l.creato)<7*864e5).length;
+  const scad=aperti.filter(l=>l.prossima&&l.prossima<=t).length;
+  const clienti=LEADS.filter(l=>l.stato==="Cliente").length;
+  const conv=LEADS.length?Math.round(clienti/LEADS.length*100):0;
+  const k=[["Lead totali",LEADS.length],["Nuovi ultimi 7 giorni",sett],["Da lavorare (Nuovo)",LEADS.filter(l=>l.stato==="Nuovo").length],["Call fissate",LEADS.filter(l=>l.stato==="Call fissata").length],["Azioni scadute",scad,scad?"alert":""],["Valore in trattativa",eur(aperti.reduce((a,l)=>a+(+l.valore||0),0))],["Clienti · conversione",clienti+" · "+conv+"%"]];
+  $("#kpis").innerHTML=k.map(([a,b,c])=>`<div class="kpi ${c||""}"><small>${a}</small><div>${b}</div></div>`).join("");
+}
+function render(){
+  kpis();const L=filtered(),v=$("#view");
+  if(!LEADS.length){v.innerHTML='<div class="empty"><b>Ancora nessun lead.</b><br>Appena qualcuno compila il test, la richiesta di check-up, la checklist o il modulo contatti del sito, compare qui da solo.<br>I contatti dai moduli Facebook li porti dentro con «Importa contatti Meta».</div>';return}
+  if(VIEW==="lista"){
+    if(!L.length){v.innerHTML='<div class="empty">Nessun lead con questi filtri.</div>';return}
+    const t=today();
+    v.innerHTML=`<table><thead><tr><th>Arrivato</th><th>Contatto</th><th class="hm">Fonte</th><th>Stato</th><th class="hm">Prossima azione</th><th class="hm">Valore</th></tr></thead><tbody>${L.map(l=>`<tr class="row" data-id="${l.id}"><td>${fmtD(l.creato)}</td><td><b>${esc(l.nome||"(senza nome)")}</b><div class="sub">${esc(l.azienda)}${l.azienda&&(l.email||l.telefono)?" · ":""}${esc(l.email||l.telefono)}</div>${l.profilo?`<div class="sub">Profilo: ${esc(l.profilo)}</div>`:""}</td><td class="hm">${esc(l.fonte)}<div class="sub">${esc(l.canale)}</div></td><td><span class="${stc(l.stato)}">${esc(l.stato)}</span></td><td class="hm ${l.prossima&&l.prossima<=t&&!["Cliente","Perso"].includes(l.stato)?"due":""}">${l.prossima?fmtD(l.prossima):"—"}<div class="sub">${esc(l.prossimaNota)}</div></td><td class="hm">${l.valore?eur(l.valore):"—"}</td></tr>`).join("")}</tbody></table>`;
+    v.querySelectorAll("tr.row").forEach(r=>r.onclick=()=>openLead(r.dataset.id));
+  }else{
+    v.innerHTML=`<div class="kanban">${STATI.map(s=>{const c=L.filter(l=>l.stato===s);return `<div class="col" data-s="${s}"><h3><span>${s}</span><span>${c.length}</span></h3>${c.map(l=>`<div class="card" draggable="true" data-id="${l.id}"><b>${esc(l.nome||"(senza nome)")}</b><div class="sub">${esc(l.azienda||l.email||l.telefono)}</div><div class="sub">${esc(l.fonte)} · ${fmtD(l.creato)}${l.valore?" · "+eur(l.valore):""}</div></div>`).join("")}</div>`}).join("")}</div>`;
+    v.querySelectorAll(".card").forEach(c=>{c.onclick=()=>openLead(c.dataset.id);c.ondragstart=e=>e.dataTransfer.setData("text/plain",c.dataset.id)});
+    v.querySelectorAll(".col").forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add("over")};col.ondragleave=()=>col.classList.remove("over");col.ondrop=async e=>{e.preventDefault();col.classList.remove("over");const id=e.dataTransfer.getData("text/plain");const l=LEADS.find(x=>x.id===id);if(!l||l.stato===col.dataset.s)return;await patch(id,{stato:col.dataset.s});toast("Spostato in «"+col.dataset.s+"»")}});
+  }
+}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));render()});
+["q","fSt","fFo","fDue"].forEach(id=>$("#"+id).addEventListener("input",render));
+
+async function patch(id,body){const j=await api("leads/"+id,{method:"PATCH",body});LEADS=LEADS.map(l=>l.id===id?j.lead:l);render();if(CUR===id)openLead(id);return j.lead}
+
+/* ---------- scheda ---------- */
+function closeDrawer(){$("#drawer").classList.add("hide");CUR=null}
+$("#drawer").onclick=e=>{if(e.target.id==="drawer")closeDrawer()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+function openLead(id){
+  const l=LEADS.find(x=>x.id===id);if(!l)return;CUR=id;
+  const tel=(l.telefono||"").replace(/[^\d+]/g,""),wa=tel.replace(/^\+/,"").replace(/^(?!39)(3\d{8,9})$/,"39$1");
+  const pun=(l.punteggi||"").split("·").map(s=>s.trim()).filter(Boolean);
+  const meta=l.risposteMeta&&Object.keys(l.risposteMeta).length?Object.entries(l.risposteMeta).map(([k,v])=>`• ${k.replace(/_/g," ")}: ${v}`).join("\n"):"";
+  $("#panel").innerHTML=`
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+    <div><small style="color:var(--mute)">${esc(l.fonte)} · ${esc(l.canale)} · arrivato ${fmtDT(l.creato)}</small><h2>${esc(l.nome||"(senza nome)")}</h2><div style="color:var(--mute)">${esc(l.azienda)}</div></div>
+    <button class="btn sm" onclick="closeDrawer()">Chiudi ✕</button>
+  </div>
+  <div class="quick">
+    ${tel?`<a class="btn sm" href="tel:${esc(tel)}">Chiama</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">WhatsApp</a>`:""}
+    ${l.email?`<a class="btn sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent("Il tuo check-up aziendale – Steconsult")}">Scrivi email</a>`:""}
+    <a class="btn sm" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/r">Calendario</a>
+  </div>
+  <div class="box"><h4>Stato e prossima azione</h4>
+    <div class="grid2">
+      <div><label>Stato</label><select id="eSt">${STATI.map(s=>`<option ${s===l.stato?"selected":""}>${s}</option>`).join("")}</select></div>
+      <div><label>Valore stimato (€)</label><input id="eVal" type="number" min="0" step="100" value="${+l.valore||""}"></div>
+      <div><label>Prossima azione entro</label><input id="ePr" type="date" value="${esc(l.prossima)}"></div>
+      <div><label>Cosa fare</label><input id="ePn" value="${esc(l.prossimaNota)}" placeholder="es. richiamare, mandare proposta"></div>
+    </div>
+  </div>
+  <div class="box"><h4>Contatto</h4>
+    <div class="grid2">
+      ${[["nome","Nome"],["azienda","Azienda"],["email","Email"],["telefono","Telefono"],["ruolo","Ruolo"],["citta","Città"]].map(([k,t])=>`<div><label>${t}</label><input data-k="${k}" value="${esc(l[k])}"></div>`).join("")}
+    </div>
+    <div style="margin-top:10px"><label>Messaggio / esigenza</label><textarea data-k="messaggio">${esc(l.messaggio)}</textarea></div>
+    <div style="margin-top:10px;display:flex;gap:8px"><button class="btn pri" id="eSave">Salva modifiche</button></div>
+  </div>
+  ${l.profilo||pun.length||l.risposte?`<div class="box"><h4>Risultato del test</h4>${l.profilo?`<p style="margin:0 0 10px"><b>Profilo:</b> ${esc(l.profilo)}</p>`:""}${pun.length?`<div class="chips">${pun.map(p=>`<span>${esc(p)}</span>`).join("")}</div>`:""}${l.risposte?`<details style="margin-top:8px"><summary style="cursor:pointer">Tutte le risposte</summary><div class="answers">${esc(l.risposte)}</div></details>`:""}</div>`:""}
+  ${meta?`<div class="box"><h4>Risposte al modulo Facebook</h4><div class="answers">${esc(meta)}</div></div>`:""}
+  <div class="box"><h4>Cronologia</h4>
+    <div style="display:flex;gap:8px;margin-bottom:8px"><select id="nTipo" style="width:auto"><option value="nota">Nota</option><option value="chiamata">Chiamata</option><option value="email">Email</option><option value="incontro">Incontro / call</option></select></div>
+    <textarea id="nTxt" placeholder="Cosa vi siete detti, cosa è emerso…"></textarea>
+    <div style="margin:8px 0 16px"><button class="btn pri" id="nAdd">Aggiungi alla cronologia</button></div>
+    <ul class="tl">${(l.note||[]).map(n=>`<li class="${n.tipo==="sistema"?"sistema":""}"><small>${fmtDT(n.t)} · ${esc(n.tipo)}</small><div style="white-space:pre-wrap">${esc(n.testo)}</div></li>`).join("")}</ul>
+  </div>
+  <div style="margin-top:18px"><button class="btn sm danger" id="eDel">Elimina lead</button></div>`;
+  $("#drawer").classList.remove("hide");
+  const auto=async(b)=>{await patch(id,b);toast("Salvato")};
+  $("#eSt").onchange=e=>auto({stato:e.target.value});
+  $("#eVal").onchange=e=>auto({valore:e.target.value});
+  $("#ePr").onchange=e=>auto({prossima:e.target.value});
+  $("#ePn").onchange=e=>auto({prossimaNota:e.target.value});
+  $("#eSave").onclick=async()=>{const b={};document.querySelectorAll("#panel [data-k]").forEach(i=>b[i.dataset.k]=i.value);await auto(b)};
+  $("#nAdd").onclick=async()=>{const t=$("#nTxt").value.trim();if(!t)return;const j=await api("leads/"+id+"/nota",{method:"POST",body:{testo:t,tipo:$("#nTipo").value}});LEADS=LEADS.map(x=>x.id===id?j.lead:x);render();openLead(id);toast("Nota aggiunta")};
+  $("#eDel").onclick=async()=>{if(!confirm("Eliminare definitivamente questo lead?"))return;await api("leads/"+id,{method:"DELETE"});LEADS=LEADS.filter(x=>x.id!==id);closeDrawer();render();toast("Lead eliminato")};
+}
+
+/* ---------- nuovo lead ---------- */
+$("#bNew").onclick=()=>{
+  CUR=null;
+  $("#panel").innerHTML=`<div style="display:flex;justify-content:space-between"><h2>Nuovo lead</h2><button class="btn sm" onclick="closeDrawer()">Chiudi ✕</button></div>
+  <div class="box"><div class="grid2">${[["nome","Nome e cognome"],["azienda","Azienda"],["email","Email"],["telefono","Telefono"],["ruolo","Ruolo"],["citta","Città"]].map(([k,t])=>`<div><label>${t}</label><input data-k="${k}"></div>`).join("")}
+  <div><label>Fonte</label><select data-k="fonte"><option>Passaparola</option><option>LinkedIn</option><option>Evento</option><option>Commercialista / partner</option><option>Telefonata</option><option>Altro</option></select></div></div>
+  <div style="margin-top:10px"><label>Esigenza</label><textarea data-k="messaggio"></textarea></div>
+  <div style="margin-top:12px"><button class="btn pri" id="nSave">Crea lead</button></div></div>`;
+  $("#drawer").classList.remove("hide");
+  $("#nSave").onclick=async()=>{const b={canale:"Manuale"};document.querySelectorAll("#panel [data-k]").forEach(i=>b[i.dataset.k]=i.value.trim());if(!b.nome&&!b.email&&!b.telefono)return toast("Serve almeno nome, email o telefono");const j=await api("leads",{method:"POST",body:b});LEADS=[...j.leads,...LEADS];fillFilters();render();openLead(j.leads[0].id);toast("Lead creato")};
+};
+
+/* ---------- import Meta ---------- */
+$("#bImp").onclick=()=>$("#fImp").click();
+$("#fImp").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  const buf=new Uint8Array(await f.arrayBuffer());
+  let txt=(buf[0]===0xff&&buf[1]===0xfe)?new TextDecoder("utf-16le").decode(buf):(buf[0]===0xfe&&buf[1]===0xff)?new TextDecoder("utf-16be").decode(buf):new TextDecoder("utf-8").decode(buf);
+  txt=txt.replace(/^\uFEFF/,"");
+  const first=txt.split(/\r?\n/)[0],sep=first.includes("\t")?"\t":(first.split(";").length>first.split(",").length?";":",");
+  const rows=parseCSV(txt,sep).filter(r=>r.some(c=>c.trim()));if(rows.length<2)return toast("File vuoto o non riconosciuto");
+  const H=rows[0].map(h=>h.trim().toLowerCase());
+  const STD={full_name:"nome",nome:"nome",name:"nome","nome completo":"nome",first_name:"_fn",last_name:"_ln",email:"email","e-mail":"email",phone_number:"telefono",phone:"telefono",telefono:"telefono","numero di telefono":"telefono",company_name:"azienda",azienda:"azienda","nome dell'azienda":"azienda",job_title:"ruolo",ruolo:"ruolo",city:"citta",città:"citta",created_time:"creato"};
+  const SKIP=/^(id|ad_id|ad_name|adset_id|adset_name|campaign_id|campaign_name|form_id|form_name|is_organic|platform|lead_status|inbox_url)$/;
+  const leads=rows.slice(1).map(r=>{const o={canale:"Meta (modulo Facebook)",fonte:"Modulo Facebook",risposteMeta:{}};H.forEach((h,i)=>{const v=(r[i]||"").trim().replace(/^p:/,"");if(!v)return;const k=STD[h];if(k)o[k]=v;else if(!SKIP.test(h))o.risposteMeta[h]=v;if(h==="campaign_name")o.risposteMeta["campagna"]=v});if(!o.nome&&(o._fn||o._ln))o.nome=[o._fn,o._ln].filter(Boolean).join(" ");delete o._fn;delete o._ln;if(o.creato&&isNaN(new Date(o.creato)))delete o.creato;return o}).filter(o=>o.nome||o.email||o.telefono);
+  if(!leads.length)return toast("Nessun contatto trovato nel file");
+  if(!confirm(`Trovati ${leads.length} contatti nel file. Importarli? (quelli già presenti con la stessa email o lo stesso telefono vengono saltati)`))return;
+  const j=await api("leads",{method:"POST",body:{leads,saltaDoppi:true}});await load();toast(`Importati ${j.creati}, saltati ${j.doppi} già presenti`);
+};
+function parseCSV(t,sep){const out=[];let row=[],cur="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===sep){row.push(cur);cur=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(cur);out.push(row);row=[];cur=""}else cur+=c}if(cur||row.length){row.push(cur);out.push(row)}return out}
+
+/* ---------- export ---------- */
+$("#bExp").onclick=()=>{
+  const cols=["creato","nome","azienda","email","telefono","ruolo","citta","fonte","canale","stato","valore","prossima","prossimaNota","profilo","punteggi","messaggio"];
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const csv="\uFEFF"+[cols.join(";"),...filtered().map(l=>cols.map(c=>q(l[c])).join(";"))].join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="lead-steconsult-"+today()+".csv";a.click();
+};
+
+/* ---------- password ---------- */
+function openPw(){
+  $("#panel").innerHTML=`<div style="display:flex;justify-content:space-between"><h2>Cambia password</h2><button class="btn sm" onclick="closeDrawer()">Chiudi ✕</button></div><div class="box"><form id="pwF"><input type="text" autocomplete="username" value="michele" hidden><label>Password attuale</label><input type="password" id="p0" autocomplete="current-password"><label style="margin-top:10px">Nuova password (min. 10 caratteri)</label><input type="password" id="p1" autocomplete="new-password"><div class="err" id="pE" style="color:var(--red);margin:8px 0"></div><button class="btn pri">Aggiorna</button></form></div>`;
+  $("#drawer").classList.remove("hide");
+  $("#pwF").onsubmit=async e=>{e.preventDefault();try{await api("password",{method:"POST",body:{attuale:$("#p0").value,nuova:$("#p1").value}});closeDrawer();toast("Password aggiornata")}catch(err){$("#pE").textContent=err.message}};
+}
+boot();
+</script>
+</body>
+</html>
