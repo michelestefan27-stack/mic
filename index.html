@@ -225,6 +225,10 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
 .mail pre{white-space:pre-wrap;font:14px/1.55 "Inter Tight",sans-serif;margin:0;background:var(--soft);padding:16px;border-left:3px solid var(--rule)}
 .mail .out pre{border-left-color:var(--lime2)}
 .disc{font-size:13px;color:var(--mute);margin:14px 0 0}
+.zero{margin-top:22px;background:var(--dark);color:#e7ecee;padding:clamp(22px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px)}
+.zero h3{color:#fff;font-size:clamp(22px,2.4vw,30px);line-height:1.2;margin:0}.zero h3 span{color:var(--lime)}
+.zero p{color:#c9d3d7;margin:0 0 12px}.zero ol{margin:0;padding-left:20px}.zero li{margin:0 0 10px;color:#dfe5e7}.zero li b{color:#fff}
+@media(max-width:860px){.zero{grid-template-columns:minmax(0,1fr)}}
 .how2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
 .how2>div{border-top:3px solid var(--lime2);padding-top:14px}
 .how2 h4{margin:0 0 10px;font-size:16px;font-weight:600}
@@ -241,6 +245,16 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
   <div class="phtabs" role="tablist" id="phtabs"></div>
   <div class="etabs" role="tablist" id="etabs"></div>
   <div class="epanel" role="tabpanel" id="epanel" aria-live="polite"></div>
+  <div class="zero">
+    <div><div class="kick" style="color:var(--lime)">Non hai niente di tutto questo?</div>
+    <h3>Nessun dato, nessun cruscotto, tutto nella testa del titolare?<br><span>Nessuna paura: costruiamo da zero.</span></h3></div>
+    <div><p>È la situazione più comune nelle PMI, e va benissimo così. Non serve un gestionale nuovo né mesi di preparazione: si parte da quello che c'è.</p>
+    <ol>
+      <li><b>Raccogliamo quello che esiste</b>: fatture, estratti conto, file Excel, ordini, e soprattutto quello che sai tu e sanno i tuoi responsabili.</li>
+      <li><b>Costruiamo i primi numeri in poche settimane</b>, con strumenti semplici: margini, cassa, clienti. Imperfetti all'inizio, ma veri.</li>
+      <li><b>Li facciamo crescere insieme all'azienda</b>, aggiungendo solo quello che serve davvero per decidere.</li>
+    </ol></div>
+  </div>
 </div>
 
   <div id="diagnosi" class="ddwrap"><h3>Cosa guarda la due diligence</h3><p>Numeri del gestionale e del bilancio, più colloqui con chi lavora nei reparti. Per ogni area, una domanda chiave.</p><div class="dd" id="dd"></div></div>
@@ -610,7 +624,7 @@ const faq=[
  ["Mi aiuti anche a costruire una rete di vendita da zero?","Sì. Partiamo dal mercato e dai clienti obiettivo, scegliamo tra agenti, venditori interni e distributori, definiamo profili, mandati, provvigioni e territori, e ti affianco nella selezione e nei primi mesi di lavoro della rete."],
  ["Mi proporrai per forza l'intelligenza artificiale?","No. L'I.A. è uno degli strumenti: la propongo solo se la diagnosi mostra che conviene. Spesso il primo passo è organizzativo o di controllo di gestione."],
  ["Quanto tempo dovrò dedicare personalmente?","Soprattutto all'inizio, per qualche incontro su obiettivi e priorità. Poi lavoro con i tuoi responsabili e ti aggiorno con verifiche periodiche."],
- ["Possiamo partire anche con dati incompleti?","Sì. Lavoriamo con quello che c'è, e capire quali dati mancano è già parte della diagnosi."],
+ ["E se non abbiamo dati, né un controllo di gestione?","Nessun problema, è la situazione più comune. Partiamo da fatture, estratti conto, file Excel e da quello che sapete voi, e costruiamo da zero i primi numeri in poche settimane. Capire quali dati mancano è già parte della diagnosi."],
  ["Dovremo cambiare software?","Solo se la diagnosi mostra che gli strumenti attuali frenano l'azienda. Di solito si parte valorizzando quello che usate già."],
  ["Quanto costa?","Perimetro, tempi e compenso si concordano prima dell'avvio. La due diligence ha un prezzo definito; gli interventi successivi hanno una proposta dedicata."],
  ["Come capiremo se sta funzionando?","Fissiamo indicatori e situazione di partenza durante la diagnosi, e li confrontiamo a ogni verifica."]
