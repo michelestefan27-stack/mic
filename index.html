@@ -46,16 +46,30 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 header .in{display:flex;align-items:center;gap:24px;min-height:70px;padding-inline:max(5vw,16px);max-width:none}
 .logo{font-size:23px;letter-spacing:-.03em;text-decoration:none;margin-right:auto;font-weight:500}
 .logo b{font-weight:700}.logo i{display:inline-block;width:8px;height:8px;background:#7dbb00;margin-left:2px}
-nav{display:flex;gap:24px;font-size:15px;font-weight:500}
-nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:var(--mute);padding:4px 0;border-bottom:2px solid transparent}nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
 .talk{border:1px solid var(--rule);padding:10px 16px;font-size:15px;font-weight:500;text-decoration:none}
-@media(max-width:900px){nav{display:none}}
+.burger{display:none;align-items:center;gap:8px;font:600 15px "Inter Tight",sans-serif;background:none;border:1px solid var(--rule);color:var(--ink);padding:10px 14px;cursor:pointer}
+.burger i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.mnav{display:none}
+@media(max-width:1060px){nav{gap:16px;font-size:14px}}
+@media(max-width:900px){nav{display:none}.talk{display:none}.burger{display:inline-flex}
+.mnav.open{display:grid;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px) 22px}
+.mnav a{text-decoration:none;font-size:20px;font-weight:500;padding:13px 0;border-bottom:1px solid var(--rule)}
+.mnav a.btn{border:0;margin-top:16px;justify-content:center;font-size:16px}}
+.totop{position:fixed;right:18px;bottom:18px;z-index:9;width:46px;height:46px;display:grid;place-items:center;background:var(--dark);color:#fff;text-decoration:none;font-size:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
 </style>
 <header><div class="in">
   <a class="logo" href="#top">Michele <b>Stefan</b><i></i></a>
-  <nav><a href="#vendite">Vendite</a><a href="#metodo">Metodo</a><a href="#diagnosi">Due diligence</a><a href="#strumenti">Strumenti</a><a href="#chi">Chi sono</a><a href="#team">Team</a><a href="#ma">M&amp;A</a><a href="blog/">Blog</a></nav>
+  <nav id="nav"><a href="#vendite">Vendite</a><a href="#metodo">Metodo</a><a href="#strumenti">Strumenti</a><a href="#chi">Chi sono</a><a href="#ma">M&amp;A</a><a href="blog/">Blog</a><a href="#contatti">Contatti</a></nav>
   <a class="talk" href="#prenota">Prenota una call</a>
-</div></header>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav"><i></i>Menu</button>
+</div>
+<div class="mnav" id="mnav"><a href="#vendite">Vendite e reti commerciali</a><a href="#metodo">Il metodo</a><a href="#strumenti">Strumenti</a><a href="#chi">Chi sono e il team</a><a href="#ma">M&amp;A e ristrutturazioni</a><a href="#faq">Domande frequenti</a><a href="blog/">Blog</a><a href="#contatti">Contatti</a><a class="btn" href="#prenota">Prenota una call di 30 minuti</a></div>
+</header>
+<a class="totop" id="totop" href="#top" aria-label="Torna su">↑</a>
 
 <style>
 .hero{margin:0 max(2.5vw,8px);background:radial-gradient(120% 90% at 80% 20%,#2f4149,var(--dark) 55%,var(--dark2));color:#fff;position:relative;overflow:hidden}
@@ -75,7 +89,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
   <div>
     <div class="kick">Steconsult · Michele Stefan · Consulenza per le PMI</div>
     <h1>Prima la diagnosi.<em>Poi la cura giusta.</em></h1>
-    <p>Affianco gli imprenditori delle PMI partendo da una due diligence dell'azienda: numeri, processi, persone e mercato. Solo dopo scegliamo gli interventi, con un'attenzione particolare alle vendite: analisi di mercato e dei concorrenti, processi commerciali, reti di vendita e nuovi mercati, insieme a organizzazione, produttività ed efficienza, controllo di gestione e, dove conviene, intelligenza artificiale.</p>
+    <p>Affianco gli imprenditori delle PMI partendo da una due diligence dell'azienda: numeri, processi, persone e mercato. Poi scegliamo insieme gli interventi che servono davvero, con un'attenzione particolare alle vendite.</p>
     <div class="row"><a class="btn" href="#prenota">Prenota una call di 30 minuti</a><span>Scegli tu giorno e ora, senza impegno</span></div>
   </div>
   <svg id="path" viewBox="0 0 520 420" role="img" aria-label="Il percorso: due diligence, piano, interventi e verifica dei risultati, che torna all'inizio">
@@ -112,13 +126,6 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .why .r{border-top:1px solid var(--rule);padding-top:22px;color:var(--mute)}
 @media(max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band"><div class="in why">
-  <p class="big">Molte aziende partono dallo strumento: un nuovo software, un abbonamento all'I.A., una consulenza su un singolo tema. Senza diagnosi, spesso si cura il sintomo e non la causa.</p>
-  <div class="r">
-    <p>Per questo il mio lavoro inizia sempre da una due diligence: una lettura completa dell'azienda, fatta sui dati e parlando con le persone, per capire dove si perdono margini, tempo e opportunità.</p>
-    <p>Solo dopo scegliamo la «medicina»: a volte è riorganizzare ruoli e processi, a volte eliminare sprechi e tempi morti per lavorare con più produttività, a volte un controllo di gestione che oggi manca, a volte sviluppare un nuovo canale di vendita. Altre volte è l'intelligenza artificiale.</p>
-  </div>
-</div></section>
 
 
 <style>
@@ -131,6 +138,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .funnel span{color:#b9c5ca;font-size:14px}
 .fnote{font-size:14px;color:#9fb0b7;margin-bottom:44px}
 .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.sgrid{grid-template-columns:minmax(0,1fr)!important}}
 .scard{background:rgba(255,255,255,.06);padding:26px 24px}
 .scard h3{font-size:21px}
 .scard ul{list-style:none;padding:0;margin:0;font-size:15px;color:#d3dbde}
@@ -141,7 +149,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 <section class="band sales" id="vendite"><div class="in">
   <div class="kick">Vendite e reti commerciali</div>
   <h2>Vendere di più, con metodo.<em>Dal mercato alla rete di vendita.</em></h2>
-  <p class="lead">La vendita è spesso il punto in cui un'azienda si gioca la crescita. Ti aiuto a costruire e far funzionare tutto ciò che porta fatturato: la conoscenza del mercato e dei concorrenti, il processo commerciale, le persone che vendono e i canali per arrivare a nuovi clienti.</p>
+  <p class="lead">È spesso il punto in cui un'azienda si gioca la crescita. Ti aiuto a costruire tutto ciò che porta fatturato: mercato, processo commerciale, persone che vendono e canali per arrivare a nuovi clienti.</p>
   <div class="funnel" id="funnel"></div>
   <p class="fnote">Il processo di vendita, passo per passo: per ogni fase definiamo chi fa cosa, con quali strumenti e con quali numeri da seguire.</p>
   <div class="sgrid" id="sgrid"></div>
@@ -161,31 +169,27 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 <section class="band met" id="metodo"><div class="in">
   <div class="kick">Il metodo</div>
   <h2>Dalla diagnosi alla cura.<em>Con verifiche a ogni passo.</em></h2>
-  <p class="lead">Come un buon medico: prima gli esami, poi la terapia, poi i controlli. Ogni fase si chiude con un risultato concreto e decidi tu se proseguire.</p>
+  <p class="lead">Molte aziende partono dallo strumento e finiscono per curare il sintomo. Io parto dagli esami: prima la diagnosi, poi la terapia, poi i controlli. Ogni fase si chiude con un risultato concreto e decidi tu se proseguire.</p>
   <ol class="flow" id="flow"></ol>
+  <div id="diagnosi" class="ddwrap"><h3>Cosa guarda la due diligence</h3><p>Numeri del gestionale e del bilancio, più colloqui con chi lavora nei reparti. Per ogni area, una domanda chiave.</p><div class="dd" id="dd"></div></div>
 </div></section>
 
 <style>
-.dd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
-.ddc{background:var(--soft);padding:26px 24px 22px;border-top:1px solid var(--rule);display:flex;flex-direction:column}
-.ddc p{font-size:15px;color:var(--mute)}
-.ddc .q{margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);font-size:14px}
-.ddc .q b{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.ddwrap{margin-top:56px;padding-top:32px;border-top:1px solid var(--rule)}
+.ddwrap>p{color:var(--mute);margin:0}
+.dd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.ddc{background:var(--bg);padding:16px 18px;border-left:3px solid var(--lime2)}
+.ddc h3{font-size:17px;margin:0 0 4px}
+.ddc .q{font-size:14px;color:var(--mute)}
 @media(max-width:900px){.dd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dd{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="diagnosi"><div class="in">
-  <div class="kick">Cosa guarda la due diligence</div>
-  <h2>Tutta l'azienda sotto la lente.<em>Reparto per reparto.</em></h2>
-  <p class="lead">Analizzo i numeri del gestionale e del bilancio e parlo con chi lavora ogni giorno nei reparti. Il risultato è una fotografia chiara di dove l'azienda è forte e dove perde valore.</p>
-  <div class="dd" id="dd"></div>
-</div></section>
 
 <style>
 .tools{background:var(--dark);color:#fff}
 .tools .kick{color:#c4ced2}.tools h2 em{color:#9fb0b7}
 .tools .lead{color:#c4ced2}
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
 .tool{background:rgba(255,255,255,.06);padding:26px 24px;border-top:2px solid rgba(255,255,255,.2)}
 .tool.ai{grid-column:1/-1;border-top-color:var(--lime);background:rgba(211,243,107,.08)}
 .tool p{font-size:15px;color:#c9d3d7;margin-bottom:0}
@@ -196,7 +200,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 <section class="band tools" id="strumenti"><div class="in">
   <div class="kick">La cassetta degli attrezzi</div>
   <h2>La medicina giusta.<em>Non sempre la stessa.</em></h2>
-  <p class="lead">Dopo la diagnosi scegliamo gli interventi che servono alla tua azienda. Spesso sono più di uno, e si combinano.</p>
+  <p class="lead">Oltre alle vendite, gli interventi che uso più spesso, da soli o combinati.</p>
   <div class="tgrid" id="tools"></div>
 </div></section>
 
@@ -210,15 +214,6 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 @media(max-width:820px){.ia{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.ex div{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="ia"><div class="in ia">
-  <div>
-    <div class="kick">Uno degli strumenti: l'intelligenza artificiale (I.A.)</div>
-    <h2>Cos'è l'I.A.<em>E quando conviene usarla.</em></h2>
-    <p class="lead">È un software che capisce testi, documenti e numeri scritti in modo normale e li elabora come farebbe una persona: legge, riassume, scrive, confronta, suggerisce.</p>
-    <p>Conviene quando la diagnosi mostra molto lavoro ripetitivo su documenti, mail e dati. Non decide al posto delle persone: prepara il lavoro, e chi la usa controlla e approva. Se la tua azienda non ne ha bisogno, te lo dico.</p>
-  </div>
-  <div class="ex" id="ex"></div>
-</div></section>
 
 <style>
 .cases{background:var(--dark);color:#fff}
@@ -283,13 +278,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
   <div>
     <div class="kick">Il team</div>
     <h2>Un solo referente.<em>Le competenze giuste quando servono.</em></h2>
-    <p class="lead">Lavoro in rete con professionisti freelance che conosco e con cui collaboro. Il tuo riferimento resto io: coordino il progetto e coinvolgo gli specialisti solo quando la diagnosi mostra che servono.</p>
-    <ul class="how">
-      <li>Un solo interlocutore dall'inizio alla fine</li>
-      <li>Specialisti scelti in base al problema, non a un pacchetto fisso</li>
-      <li>Costi proporzionati: paghi le competenze che usi davvero</li>
-      <li>Perimetro, ruoli e compensi chiari prima di partire</li>
-    </ul>
+    <p class="lead">Lavoro in rete con professionisti freelance che conosco e con cui collaboro. Il tuo riferimento resto io: coordino il progetto e coinvolgo gli specialisti solo quando servono, così paghi solo le competenze che usi davvero.</p>
   </div>
   <div class="hub">
     <div class="me"><b>Michele Stefan</b><span>Coordinamento, due diligence, vendite e reti commerciali, organizzazione</span></div>
@@ -337,12 +326,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
   <div>
     <div class="kick">M&amp;A e ristrutturazioni</div>
     <h2>Acquisizioni e rilanci.<em>In squadra con fondi e investitori.</em></h2>
-    <p class="lead">Con il mio team affianco fondi, family office e investitori nelle operazioni straordinarie: acquisizioni, cessioni e soprattutto ristrutturazioni aziendali. Io porto la lettura industriale e commerciale dell'azienda; i professionisti del team coprono finanza, fiscale e legale.</p>
-    <ul class="who">
-      <li><b>Fondi di private equity e di ristrutturazione</b>, che cercano una lettura operativa dell'azienda prima e dopo l'ingresso</li>
-      <li><b>Family office e investitori</b> che valutano di entrare nel capitale di una PMI</li>
-      <li><b>Imprenditori</b> che vogliono acquisire un'azienda, o prepararne la vendita o il passaggio</li>
-    </ul>
+    <p class="lead">Con il mio team affianco fondi di private equity e di ristrutturazione, family office e imprenditori nelle operazioni straordinarie: acquisizioni, cessioni e soprattutto rilanci. Io porto la lettura industriale e commerciale dell'azienda; il team copre finanza, fiscale e legale.</p>
   </div>
   <ol class="phases">
     <li><div class="tag">Prima dell'operazione</div><h3>Due diligence operativa e commerciale</h3><p>Vendite, clienti, rete commerciale, produttività, acquisti, magazzino e organizzazione: cosa regge, cosa va sistemato, quanto può valere il rilancio.</p></li>
@@ -482,12 +466,9 @@ if(!/claude\.(ai|site)|claudeusercontent/.test(location.hostname)){const c=docum
 const funnel=[["Mercato","segmenti e clienti obiettivo"],["Contatto","generare richieste e appuntamenti"],["Qualifica","capire chi può comprare"],["Offerta","proposta, prezzo, trattativa"],["Chiusura","contratto e primo ordine"],["Fidelizzazione","riordini e nuovi prodotti"]];
 document.getElementById('funnel').innerHTML=funnel.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
 const sg=[
- ["Analisi di mercato e concorrenti",["Dimensione del mercato, trend e segmenti che crescono","Concorrenti: offerta, prezzi, posizionamento, punti forti e deboli","Clienti: chi compra, perché e da chi"]],
- ["Costruire una rete di vendita",["Scelta tra agenti, venditori interni e distributori","Profili, selezione e inserimento","Mandati, provvigioni e territori"]],
- ["Processo e strumenti di vendita",["Fasi della trattativa e regole chiare","Offerte, listini e condizioni commerciali","CRM usato davvero da tutta la rete"]],
- ["Guidare chi vende",["Obiettivi per venditore, zona e prodotto","Indicatori e riunioni commerciali che servono","Formazione e affiancamento sul campo"]],
- ["Nuovi mercati, canali e prezzi",["Territori e segmenti da aprire, partnership e distributori","Margine per cliente, prodotto e canale","Politica di prezzi e sconti rispetto alla concorrenza"]],
- ["I.A. al servizio della vendita",["Risposte rapide ai contatti in arrivo","Bozze di offerte e follow-up","Monitoraggio di mercato e concorrenti"]]
+ ["Mercato e concorrenti",["Dimensione del mercato, trend e segmenti che crescono","Concorrenti: offerta, prezzi e posizionamento","Nuovi territori, canali e distributori"]],
+ ["Rete di vendita",["Agenti, venditori interni o distributori: il mix giusto","Selezione, mandati, provvigioni e territori","Obiettivi, indicatori e affiancamento sul campo"]],
+ ["Processo, prezzi e strumenti",["Fasi della trattativa e regole chiare","Listini, sconti e margine per cliente e prodotto","CRM usato davvero, con l'I.A. dove serve"]]
 ];
 document.getElementById('sgrid').innerHTML=sg.map(c=>`<div class="scard"><h3>${c[0]}</h3><ul>${c[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 const posts=[["rete-di-vendita-agenti-venditori-distributori", "Vendite", "Rete di vendita: agenti, venditori interni o distributori?", "Come costruire una rete di vendita in una PMI: pro e contro di agenti plurimandatari, venditori interni e distributori, come scegliere il mix giusto e come farla funzionare."], ["due-diligence-aziendale-pmi", "La diagnosi", "Due diligence aziendale per PMI: cos'è e quando serve", "Cos'è una due diligence aziendale per una PMI, cosa analizza reparto per reparto, quando conviene farla anche se non stai vendendo l'azienda e cosa ottieni alla fine."], ["controllo-di-gestione-pmi", "Numeri", "Controllo di gestione nelle PMI: da dove partire", "Differenza tra contabilità e controllo di gestione, quali indicatori servono davvero a una PMI, come costruire budget e reporting senza sistemi complicati ed errori da evitare."]];
@@ -511,26 +492,17 @@ const dd=[
  ["Strumenti digitali e dati","Gestionale, CRM, file Excel, qualità dei dati e lavoro manuale ripetitivo.","Gli strumenti aiutano o rallentano?"],
  ["Mercato e concorrenti","Dimensione e trend del mercato, concorrenti diretti e indiretti, posizionamento, opportunità e rischi del settore.","Perché un cliente sceglie te e non un concorrente?"]
 ];
-document.getElementById('dd').innerHTML=dd.map(d=>`<div class="ddc"><h3>${d[0]}</h3><p>${d[1]}</p><div class="q"><b>La domanda chiave</b>${d[2]}</div></div>`).join('');
+document.getElementById('dd').innerHTML=dd.map(d=>`<div class="ddc"><h3>${d[0]}</h3><div class="q">${d[2]}</div></div>`).join('');
 
 const tools=[
- ["","Vendite e reti commerciali","Processo di vendita, costruzione e gestione della rete di agenti e venditori, nuovi mercati, prezzi e CRM."],
- ["","Analisi di mercato e concorrenti","Mercato, trend, concorrenti, prezzi e posizionamento: la base per decidere dove e come crescere."],
  ["","Organizzazione e processi","Ruoli chiari, deleghe e flussi semplificati tra vendite, acquisti, produzione e amministrazione."],
  ["","Produttività ed efficienza","Tempi, sprechi e colli di bottiglia in produzione, magazzino e uffici: metodo Lean e miglioramento continuo, con indicatori per misurare i progressi."],
  ["","Controllo di gestione","Budget, margini per cliente e prodotto, cruscotto di indicatori e reporting periodico."],
   ["","Digitalizzazione","Scelta e uso corretto di gestionale, CRM e strumenti per magazzino e produzione."],
- ["ai","Intelligenza artificiale (I.A.)","Assistenti e automatismi per il lavoro ripetitivo su documenti, mail e dati, dove la diagnosi mostra che conviene."]
+ ["ai","Intelligenza artificiale (I.A.)","Assistenti e automatismi per il lavoro ripetitivo su documenti, mail e dati: bozze di offerte, lettura di fatture e DDT, risposte dai manuali tecnici. Non decide al posto delle persone e la propongo solo dove la diagnosi mostra che conviene."]
 ];
 document.getElementById('tools').innerHTML=tools.map(t=>`<div class="tool ${t[0]}">${t[0]?'<div class="tag">Anche questo, quando serve</div>':''}<h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('');
 
-const ex=[
- ["Una mail con una richiesta di preventivo","Bozza di offerta con i prezzi del listino, da controllare e inviare"],
- ["Una pila di fatture e documenti di trasporto","Dati letti e caricati nel gestionale, con le differenze segnalate"],
- ["Lo storico degli ordini degli ultimi tre anni","Proposta di riordino e clienti da ricontattare, in una tabella"],
- ["Un manuale tecnico di 80 pagine","Risposta immediata alla domanda di un operatore, con il punto preciso"]
-];
-document.getElementById('ex').innerHTML=ex.map(e=>`<div><span><b>Le dai</b>${e[0]}</span><span class="to"><b>Ti restituisce</b>${e[1]}</span></div>`).join('');
 
 const cases=[
  ["Settore alimentare · Acquisti","Acquisti strutturati, fornitori governati.","Implementazione del ciclo passivo, gestione di ordini e contratti, negoziazione e valutazione dei fornitori.","Un processo d'acquisto strutturato, con strumenti per gestire gli impegni e valutare i partner di fornitura."],
@@ -548,15 +520,12 @@ const forms=[
 document.getElementById('fgrid').innerHTML=forms.map(c=>`<div class="fcard"><div class="tag">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><div class="got"><b>Cosa ricevi</b>${c[3]}</div></div>`).join('');
 
 const faq=[
- ["Perché partire da una due diligence?","Perché senza diagnosi si rischia di curare il sintomo. La due diligence mostra dove l'azienda perde margini, tempo e opportunità, e permette di scegliere gli interventi che rendono di più."],
  ["Quanto dura la due diligence?","Dipende dalla dimensione dell'azienda e dai dati disponibili. Perimetro e tempi si concordano prima di iniziare."],
  ["Mi aiuti anche a costruire una rete di vendita da zero?","Sì. Partiamo dal mercato e dai clienti obiettivo, scegliamo tra agenti, venditori interni e distributori, definiamo profili, mandati, provvigioni e territori, e ti affianco nella selezione e nei primi mesi di lavoro della rete."],
- ["Fai anche analisi di mercato e dei concorrenti?","Sì. Studiamo dimensione e andamento del mercato, i concorrenti diretti e indiretti con offerta, prezzi e posizionamento, e cosa cercano i clienti. È la base per decidere su quali mercati puntare e come presentarsi."],
  ["Mi proporrai per forza l'intelligenza artificiale?","No. L'I.A. è uno degli strumenti: la propongo solo se la diagnosi mostra che conviene. Spesso il primo passo è organizzativo o di controllo di gestione."],
  ["Quanto tempo dovrò dedicare personalmente?","Soprattutto all'inizio, per qualche incontro su obiettivi e priorità. Poi lavoro con i tuoi responsabili e ti aggiorno con verifiche periodiche."],
  ["Possiamo partire anche con dati incompleti?","Sì. Lavoriamo con quello che c'è, e capire quali dati mancano è già parte della diagnosi."],
  ["Dovremo cambiare software?","Solo se la diagnosi mostra che gli strumenti attuali frenano l'azienda. Di solito si parte valorizzando quello che usate già."],
- ["Lavorate anche con fondi di investimento e family office?","Sì. Con il team affianchiamo fondi, family office e investitori nelle acquisizioni e soprattutto nelle ristrutturazioni aziendali: due diligence operativa e commerciale, piano dei primi 100 giorni, rilancio e integrazione."],
  ["Quanto costa?","Perimetro, tempi e compenso si concordano prima dell'avvio. La due diligence ha un prezzo definito; gli interventi successivi hanno una proposta dedicata."],
  ["Come capiremo se sta funzionando?","Fissiamo indicatori e situazione di partenza durante la diagnosi, e li confrontiamo a ogni verifica."]
 ];
@@ -579,6 +548,16 @@ f.addEventListener('submit',async e=>{
  ok.append(a,' oppure scrivi a michele.stefan@steconsult.it o chiama il +39 347 962 8245.');
 });
 }
+</script>
+<script>
+{const b=document.getElementById('burger'),m=document.getElementById('mnav');
+b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')}));
+const links=[...document.querySelectorAll('#nav a[href^="#"]')],map={};links.forEach(a=>map[a.getAttribute('href').slice(1)]=a);
+const alias={prenota:'contatti',team:'chi',formule:'ma'};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=alias[e.target.id]||e.target.id;links.forEach(a=>a.classList.toggle('on',a===map[id]))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+const t=document.getElementById('totop');addEventListener('scroll',()=>t.classList.toggle('show',scrollY>900),{passive:true});}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
