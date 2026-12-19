@@ -31,3 +31,15 @@
   to = "/404"
   status = 404
   force = true
+
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    X-Robots-Tag = "noindex"
+
+[[redirects]]
+  from = "/media/reel-consulente.mp4"
+  to = "https://d2ol7oe51mr4n9.cloudfront.net/user_3NFnz35BiA7IFYfMAfXSJjCy6Gj/987dafb8-fb55-4dd3-851f-5a901fbcf1b3.mp4"
+  status = 200
+  force = true
