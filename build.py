@@ -176,7 +176,7 @@ idx=f'''<!DOCTYPE html>
 </html>'''
 open("blog/index.html","w").write(idx)
 
-urls=[SITE+"/",SITE+"/blog/"]+[f'{SITE}/blog/{p["slug"]}/' for p in posts]
+urls=[SITE+"/",SITE+"/check-up/",SITE+"/blog/"]+[f'{SITE}/blog/{p["slug"]}/' for p in posts]
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{posts[0]['date']}</lastmod></url>\n" for u in urls)+"</urlset>\n")
 open("robots.txt","w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 # home teaser: latest 3
