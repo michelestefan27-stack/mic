@@ -1,5 +1,5 @@
 import { connectLambda } from "@netlify/blobs";
-import { leadFromForm, saveLead } from "./lib.mjs";
+import { leadFromForm, saveLead } from "../lib/crm.mjs";
 
 // Netlify chiama questa funzione a ogni invio verificato (non spam) di un modulo del sito.
 export const handler = async (event) => {

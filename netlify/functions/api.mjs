@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import {
   SETUP_HASH, STATI, json, sha256, hashPassword, checkPassword, signSession, verifySession,
   getCookie, authStore, leadsStore, allLeads, saveLead, leadFromForm,
-} from "./lib.mjs";
+} from "../lib/crm.mjs";
 
 const COOKIE = "stc_admin";
 const cookie = (v, maxAge) =>
