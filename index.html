@@ -89,8 +89,8 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
   <div>
     <div class="kick">Steconsult · Michele Stefan · Consulenza per le PMI</div>
     <h1>Prima la diagnosi.<em>Poi la cura giusta.</em></h1>
-    <p>Affianco gli imprenditori delle PMI partendo da una due diligence dell'azienda: numeri, processi, persone e mercato. Poi scegliamo insieme gli interventi che servono davvero, con un'attenzione particolare alle vendite.</p>
-    <div class="row"><a class="btn" href="#prenota">Prenota una call di 30 minuti</a><span>Scegli tu giorno e ora, senza impegno</span></div>
+    <p>Si parte da una due diligence dell'azienda: numeri, processi, persone e mercato. Poi si scelgono, insieme all'imprenditore, gli interventi che servono davvero.</p>
+    <div class="row"><a class="btn" href="#prenota">Prenota una call di 30 minuti</a><span>Giorno e ora a scelta, senza impegno</span></div>
   </div>
   <svg id="path" viewBox="0 0 520 420" role="img" aria-label="Il percorso: due diligence, piano, interventi e verifica dei risultati, che torna all'inizio">
     <defs><radialGradient id="glow"><stop offset="0" stop-color="#d3f36b" stop-opacity=".35"/><stop offset="1" stop-color="#d3f36b" stop-opacity="0"/></radialGradient></defs>
@@ -113,10 +113,10 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
   </svg>
 </div>
 <div class="in facts">
-  <div><b>Prima si analizza</b>numeri, processi, persone, mercato</div>
+  <div><b>Analisi iniziale</b>numeri, processi, persone, mercato</div>
   <div><b>Vendite al centro</b>processi e reti commerciali</div>
   <div><b>Strumenti su misura</b>organizzativi, digitali e I.A.</div>
-  <div><b>Online e in azienda</b>presenza nel Nord-Est</div>
+  <div><b>Presenza online e in azienda</b>in tutto il Nord-Est</div>
 </div></section>
 
 <style>
@@ -149,10 +149,10 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
 <section class="band sales" id="vendite"><div class="in">
   <div class="kick">Vendite e reti commerciali</div>
   <h2>Vendere di più, con metodo.<em>Dal mercato alla rete di vendita.</em></h2>
-  <p class="lead">È spesso il punto in cui un'azienda si gioca la crescita. Ti aiuto a costruire tutto ciò che porta fatturato: mercato, processo commerciale, persone che vendono e canali per arrivare a nuovi clienti.</p>
+  <p class="lead">Il commerciale è spesso il punto in cui un'azienda si gioca la crescita. L'obiettivo è costruire tutto ciò che porta fatturato: mercato, processo di vendita, persone che vendono, canali per nuovi clienti.</p>
+  <div class="sgrid" id="sgrid" style="margin-top:40px"></div>
   <div class="funnel" id="funnel"></div>
-  <p class="fnote">Il processo di vendita, passo per passo: per ogni fase definiamo chi fa cosa, con quali strumenti e con quali numeri da seguire.</p>
-  <div class="sgrid" id="sgrid"></div>
+  <p class="fnote" style="margin-bottom:0">Il processo di vendita, fase per fase: chi fa cosa, con quali strumenti e con quali numeri.</p>
 </div></section>
 <style>
 .met{background:var(--soft)}
@@ -169,10 +169,12 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
 <section class="band met" id="metodo"><div class="in">
   <div class="kick">Il metodo</div>
   <h2>Dalla diagnosi alla cura.<em>Con verifiche a ogni passo.</em></h2>
-  <p class="lead">Molte aziende partono dallo strumento e finiscono per curare il sintomo. Io parto dagli esami: prima la diagnosi, poi la terapia, poi i controlli. Ogni fase si chiude con un risultato concreto e decidi tu se proseguire.</p>
+  <p class="lead">Molte aziende partono dallo strumento e finiscono per curare il sintomo. Qui si parte dagli esami: diagnosi, terapia, controlli. Ogni fase si chiude con un risultato concreto, e la scelta se proseguire resta all'imprenditore.</p>
   <ol class="flow" id="flow"></ol>
 <style>
 .exs{margin-top:56px;padding-top:32px;border-top:1px solid var(--rule)}
+.exopen{margin:18px 0 6px;font:600 16px/1 inherit;font-family:inherit;padding:14px 20px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.exopen:hover{background:var(--lime);border-color:var(--lime)}
 .phtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px 0 0}
 .phtabs button{font:inherit;text-align:left;padding:14px 16px;border:1px solid var(--rule);border-top:4px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
 .phtabs button small{display:block;font-size:12px;font-weight:600;color:var(--lime2)}
@@ -242,9 +244,12 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
 <div class="exs" id="esempi">
   <div class="head"><h3 style="font-size:clamp(24px,2.6vw,32px);margin:0">Cosa produce ogni fase.<br><span style="color:var(--mute)">Clicca e guarda un esempio.</span></h3>
   <p class="who">Gli esempi riguardano la stessa azienda immaginaria: componenti meccanici, 45 persone, circa 12 milioni di fatturato, clienti tra Trentino, Veneto e Lombardia. Numeri di fantasia, ma verosimili e coerenti tra loro.</p></div>
+  <button type="button" class="exopen" id="exopen" aria-expanded="false" aria-controls="exbody">Guarda gli esempi per ogni fase ↓</button>
+  <div id="exbody" hidden>
   <div class="phtabs" role="tablist" id="phtabs"></div>
   <div class="etabs" role="tablist" id="etabs"></div>
   <div class="epanel" role="tabpanel" id="epanel" aria-live="polite"></div>
+  </div>
   <div class="zero">
     <div><div class="kick" style="color:var(--lime)">Non hai niente di tutto questo?</div>
     <h3>Nessun dato, nessun cruscotto, tutto nella testa del titolare?<br><span>Nessuna paura: costruiamo da zero.</span></h3></div>
@@ -257,7 +262,6 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
   </div>
 </div>
 
-  <div id="diagnosi" class="ddwrap"><h3>Cosa guarda la due diligence</h3><p>Numeri del gestionale e del bilancio, più colloqui con chi lavora nei reparti. Per ogni area, una domanda chiave.</p><div class="dd" id="dd"></div></div>
 </div></section>
 
 <style>
@@ -358,24 +362,15 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
 .how{list-style:none;padding:0;margin:24px 0 0}
 .how li{padding:13px 0;border-top:1px solid rgba(255,255,255,.18);font-size:16px;color:#dfe5e7}
 @media(max-width:860px){.team .cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.hub{grid-template-columns:minmax(0,1fr)}}
+.tchips{display:flex;flex-wrap:wrap;gap:10px;align-content:center}.tchips span{border:1px solid var(--rule);padding:10px 14px;font-size:15px;font-weight:500}.tchips .me{background:var(--lime);border-color:var(--lime);color:#141b1f;font-weight:600}
 </style>
 <section class="band team" id="team"><div class="in cols">
   <div>
     <div class="kick">Il team</div>
     <h2>Un solo referente.<em>Le competenze giuste quando servono.</em></h2>
-    <p class="lead">Lavoro in rete con professionisti freelance che conosco e con cui collaboro. Il tuo riferimento resto io: coordino il progetto e coinvolgo gli specialisti solo quando servono, così paghi solo le competenze che usi davvero.</p>
+    <p class="lead">Una rete di professionisti freelance, coinvolti solo quando servono. Il referente resta uno: Michele Stefan, che coordina il progetto.</p>
   </div>
-  <div class="hub">
-    <div class="me"><b>Michele Stefan</b><span>Coordinamento, due diligence, vendite e reti commerciali, organizzazione</span></div>
-    <div><b>Finanza e credito</b><span>Rapporti con banche e finanziatori, piani finanziari</span></div>
-    <div><b>Fiscale e amministrativo</b><span>Aspetti contabili e fiscali, insieme al tuo commercialista</span></div>
-    <div><b>Digitale e I.A.</b><span>Sviluppo di strumenti, automazioni, integrazioni con gestionale e CRM</span></div>
-    <div><b>Marketing e comunicazione</b><span>Posizionamento, contenuti, campagne e materiali di vendita</span></div>
-    <div><b>Legale</b><span>Contratti commerciali, mandati di agenzia, accordi con partner</span></div>
-    <div><b>Immobiliare</b><span>Valutazioni e operazioni su immobili aziendali e investimenti</span></div>
-    <div style="grid-column:1/-1"><b>M&amp;A e operazioni straordinarie</b><span>Acquisizioni, cessioni e ristrutturazioni, al fianco di fondi e investitori</span></div>
-  </div>
+  <div class="tchips"><span class="me">Michele Stefan · coordinamento</span><span>Finanza e credito</span><span>Fiscale e amministrativo</span><span>Digitale e I.A.</span><span>Marketing e comunicazione</span><span>Legale</span><span>Immobiliare</span><span>M&amp;A</span></div>
 </div></section>
 <style>
 .forms{background:var(--soft)}
@@ -427,22 +422,11 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
     </div>
     <div>
       <p>Succede spesso: l'operazione si chiude, ma il management che c'è non basta per il nuovo piano, o il fondatore esce e lascia un vuoto. Con il mio team siamo pronti a prendere nuovi incarichi, al fianco del management esistente o al suo posto per il tempo necessario.</p>
-      <ul>
-        <li>Direzione generale e operativa ad interim</li>
-        <li>Sviluppo commerciale e costruzione della rete di vendita</li>
-        <li>Efficienza, produttività e controllo di gestione</li>
-        <li>Integrazione con le altre aziende del gruppo</li>
-      </ul>
       <a class="cta" href="#prenota">Parliamo di un incarico</a>
     </div>
   </div>
 </div></section>
 
-<section class="band forms" id="formule"><div class="in">
-  <div class="kick">Come possiamo lavorare insieme</div>
-  <h2>Dalla due diligence<em>all'affiancamento continuativo.</em></h2>
-  <div class="fgrid" id="fgrid"></div>
-</div></section>
 
 
 <style>
@@ -591,7 +575,7 @@ const dd=[
  ["Strumenti digitali e dati","Gestionale, CRM, file Excel, qualità dei dati e lavoro manuale ripetitivo.","Gli strumenti aiutano o rallentano?"],
  ["Mercato e concorrenti","Dimensione e trend del mercato, concorrenti diretti e indiretti, posizionamento, opportunità e rischi del settore.","Perché un cliente sceglie te e non un concorrente?"]
 ];
-document.getElementById('dd').innerHTML=dd.map(d=>`<div class="ddc"><h3>${d[0]}</h3><div class="q">${d[2]}</div></div>`).join('');
+document.getElementById('dd')&&(document.getElementById('dd').innerHTML=dd.map(d=>`<div class="ddc"><h3>${d[0]}</h3><div class="q">${d[2]}</div></div>`).join(''));
 
 const tools=[
  ["","Organizzazione e processi","Ruoli chiari, deleghe e flussi semplificati tra vendite, acquisti, produzione e amministrazione."],
@@ -617,17 +601,14 @@ const forms=[
  ["Progetto d'intervento","Curare un punto preciso","Un intervento mirato emerso dalla diagnosi: costruire o riorganizzare la rete di vendita, il processo commerciale, l'organizzazione, il controllo di gestione, il digitale o l'I.A.","Obiettivo, attività, responsabilità e criteri di verifica, con un compenso concordato sul progetto."],
  ["Affiancamento direzionale","Accompagnare la crescita","Un confronto continuativo con imprenditore e responsabili per guidare l'attuazione del piano e le scelte successive.","Incontri periodici, coordinamento delle iniziative e verifiche su avanzamento e risultati."]
 ];
-document.getElementById('fgrid').innerHTML=forms.map(c=>`<div class="fcard"><div class="tag">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><div class="got"><b>Cosa ricevi</b>${c[3]}</div></div>`).join('');
+document.getElementById('fgrid')&&(document.getElementById('fgrid').innerHTML=forms.map(c=>`<div class="fcard"><div class="tag">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><div class="got"><b>Cosa ricevi</b>${c[3]}</div></div>`).join(''));
 
 const faq=[
  ["Quanto dura la due diligence?","Dipende dalla dimensione dell'azienda e dai dati disponibili. Perimetro e tempi si concordano prima di iniziare."],
  ["Mi aiuti anche a costruire una rete di vendita da zero?","Sì. Partiamo dal mercato e dai clienti obiettivo, scegliamo tra agenti, venditori interni e distributori, definiamo profili, mandati, provvigioni e territori, e ti affianco nella selezione e nei primi mesi di lavoro della rete."],
  ["Mi proporrai per forza l'intelligenza artificiale?","No. L'I.A. è uno degli strumenti: la propongo solo se la diagnosi mostra che conviene. Spesso il primo passo è organizzativo o di controllo di gestione."],
- ["Quanto tempo dovrò dedicare personalmente?","Soprattutto all'inizio, per qualche incontro su obiettivi e priorità. Poi lavoro con i tuoi responsabili e ti aggiorno con verifiche periodiche."],
  ["E se non abbiamo dati, né un controllo di gestione?","Nessun problema, è la situazione più comune. Partiamo da fatture, estratti conto, file Excel e da quello che sapete voi, e costruiamo da zero i primi numeri in poche settimane. Capire quali dati mancano è già parte della diagnosi."],
- ["Dovremo cambiare software?","Solo se la diagnosi mostra che gli strumenti attuali frenano l'azienda. Di solito si parte valorizzando quello che usate già."],
  ["Quanto costa?","Perimetro, tempi e compenso si concordano prima dell'avvio. La due diligence ha un prezzo definito; gli interventi successivi hanno una proposta dedicata."],
- ["Come capiremo se sta funzionando?","Fissiamo indicatori e situazione di partenza durante la diagnosi, e li confrontiamo a ogni verifica."]
 ];
 document.getElementById('faqs').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
@@ -868,7 +849,8 @@ ph.querySelectorAll('button').forEach(b=>b.onclick=()=>phase(+b.dataset.i));
 function show(k){const h=HOW[k];pan.innerHTML=P[k]()+(h?`<div class="how2"><div><h4>Come ci arrivo</h4><ol>${h[0].map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h4>Possibili soluzioni</h4><ul>${h[1].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`:'')+'<p class="disc">Esempio illustrativo: azienda e dati di fantasia, verosimili.</p>';tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.id==='et-'+k));
  if(k==='business'){const b=document.getElementById('bc'),up=()=>{const f=+b.value/100,mar=[400,900,1500].map(v=>v*f*.33-v*f*.06),fix=[71,61,61],tot=mar.reduce((a,v,i)=>a+v-fix[i],0);document.getElementById('bcv').textContent=b.value+'%';const e=document.getElementById('bct');e.textContent=(tot>=0?'+ ':'− ')+fmt(Math.abs(Math.round(tot)))+' k€';e.style.color=tot>=0?'var(--lime2)':'#a3341c';document.getElementById('bcn').textContent=tot>=0?'L\'intervento resta in attivo.':'L\'intervento non si ripaga in tre anni: serve un piano diverso.'};b.oninput=up;up()}
  if(k==='margini'){const sc=document.getElementById('sc'),R=11.8e6,d=.12,mr=.296;const up=()=>{const x=+sc.value/100,f=(1-d+x)/(1-d),R2=R*f,m2=1-(R*(1-mr))/R2;document.getElementById('scv').textContent=fmt(+sc.value,1).replace(',0','')+(sc.value=='1'?' punto':' punti');document.getElementById('mg').textContent=fmt(m2*100,1)+'%';document.getElementById('eu').textContent='+ '+fmt(Math.round((R2-R)/1000))+' k€'};sc.oninput=up;up()}}
-window.openEx=k=>{const i=PH.findIndex(p=>p[2].includes(k));phase(i,k);document.getElementById('esempi').scrollIntoView({behavior:'smooth'})};
+document.getElementById('exopen').addEventListener('click',e=>{const b=document.getElementById('exbody'),o=b.hidden;b.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Nascondi gli esempi ↑':'Guarda gli esempi per ogni fase ↓'});
+window.openEx=k=>{const b=document.getElementById('exbody');if(b.hidden){b.hidden=false;document.getElementById('exopen').setAttribute('aria-expanded','true');document.getElementById('exopen').textContent='Nascondi gli esempi ↑'}const i=PH.findIndex(p=>p[2].includes(k));phase(i,k);document.getElementById('esempi').scrollIntoView({behavior:'smooth'})};
 document.querySelectorAll('#flow li').forEach((li,i)=>{li.insertAdjacentHTML('beforeend','<span class="see">Vedi un esempio</span>');li.onclick=()=>{phase(i);document.getElementById('esempi').scrollIntoView({behavior:'smooth'})}});
 phase(0);
 }
