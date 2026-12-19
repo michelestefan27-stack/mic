@@ -171,6 +171,78 @@ nav a.on{color:var(--ink);border-bottom-color:var(--lime2)}
   <h2>Dalla diagnosi alla cura.<em>Con verifiche a ogni passo.</em></h2>
   <p class="lead">Molte aziende partono dallo strumento e finiscono per curare il sintomo. Io parto dagli esami: prima la diagnosi, poi la terapia, poi i controlli. Ogni fase si chiude con un risultato concreto e decidi tu se proseguire.</p>
   <ol class="flow" id="flow"></ol>
+<style>
+.exs{margin-top:56px;padding-top:32px;border-top:1px solid var(--rule)}
+.phtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px 0 0}
+.phtabs button{font:inherit;text-align:left;padding:14px 16px;border:1px solid var(--rule);border-top:4px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.phtabs button small{display:block;font-size:12px;font-weight:600;color:var(--lime2)}
+.phtabs button b{display:block;font-size:17px;font-weight:600}
+.phtabs button[aria-selected=true]{border-top-color:var(--lime2);background:var(--dark);color:#fff}
+.phtabs button[aria-selected=true] small{color:var(--lime)}
+.flow li{cursor:pointer}.flow li:hover h3{text-decoration:underline}
+.flow .see{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--lime2);border-bottom:2px solid var(--lime2)}
+@media(max-width:760px){.phtabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.exs .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.exs .who{font-size:14px;color:var(--mute);border-left:3px solid var(--lime2);padding-left:14px;margin:0}
+.etabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.etabs button{font:500 15px "Inter Tight",sans-serif;padding:10px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.etabs button[aria-selected=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.epanel{background:var(--bg);padding:clamp(18px,3vw,34px);border-top:3px solid var(--lime2)}
+.epanel h3{margin:0 0 4px;font-size:24px}
+.epanel .sub{color:var(--mute);margin:0 0 20px;font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.kp div{background:var(--soft);padding:12px 14px;border-left:4px solid var(--rule)}
+.kp small{display:block;font-size:12px;color:var(--mute);line-height:1.3;min-height:2.6em}
+.kp b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;margin:2px 0}
+.kp span{font-size:12px;color:var(--mute)}
+.kp .g{border-left-color:#7dbb00}.kp .y{border-left-color:#e3a21a}.kp .r{border-left-color:#c8462b}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.box{background:var(--soft);padding:16px 18px}
+.box h4{margin:0 0 10px;font-size:15px;font-weight:600}
+.alert{font-size:14px;padding:9px 0;border-top:1px solid var(--rule);display:flex;gap:10px}
+.alert:first-of-type{border-top:0}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.ech{width:100%;height:auto;display:block}
+.ech text{font:12px "Inter Tight",sans-serif;fill:var(--mute)}
+.ech .t{fill:var(--ink)}
+.etbl{width:100%;border-collapse:collapse;font-size:14px}
+.etbl th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule)}
+.etbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule)}
+.etbl .n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px}
+.tg{background:#e9f6cf;color:#3d5c00}.ty{background:#fbefd3;color:#6b4a00}.tr{background:#f8ddd6;color:#7a2312}
+.ins{margin:16px 0 0;padding:14px 16px;background:var(--dark);color:#e7ecee;font-size:15px}
+.ins b{color:var(--lime)}
+.sl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+.sl input{flex:1;min-width:180px;accent-color:#5d7a00}
+.big{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.vs{display:grid;gap:10px}
+.vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vc{background:var(--soft);padding:14px 16px;font-size:14px}
+.vc b{display:block;font-size:13px;color:var(--lime2);font-weight:600;margin-bottom:4px}
+.vc .kpi{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.mail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mail pre{white-space:pre-wrap;font:14px/1.55 "Inter Tight",sans-serif;margin:0;background:var(--soft);padding:16px;border-left:3px solid var(--rule)}
+.mail .out pre{border-left-color:var(--lime2)}
+.disc{font-size:13px;color:var(--mute);margin:14px 0 0}
+.how2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.how2>div{border-top:3px solid var(--lime2);padding-top:14px}
+.how2 h4{margin:0 0 10px;font-size:16px;font-weight:600}
+.how2 ol,.how2 ul{margin:0;padding-left:20px;font-size:15px}
+.how2 li{margin:0 0 8px}
+@media(max-width:820px){.how2{grid-template-columns:minmax(0,1fr)}}
+.exlink{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--lime);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;font-family:inherit}
+@media(max-width:1000px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}.two,.mail,.exs .head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow{grid-template-columns:minmax(0,1fr)}.etbl{font-size:13px}.etbl .hm{display:none}}
+</style>
+<div class="exs" id="esempi">
+  <div class="head"><h3 style="font-size:clamp(24px,2.6vw,32px);margin:0">Cosa produce ogni fase.<br><span style="color:var(--mute)">Clicca e guarda un esempio.</span></h3>
+  <p class="who">Gli esempi riguardano la stessa azienda immaginaria: componenti meccanici, 45 persone, circa 12 milioni di fatturato, clienti tra Trentino, Veneto e Lombardia. Numeri di fantasia, ma verosimili e coerenti tra loro.</p></div>
+  <div class="phtabs" role="tablist" id="phtabs"></div>
+  <div class="etabs" role="tablist" id="etabs"></div>
+  <div class="epanel" role="tabpanel" id="epanel" aria-live="polite"></div>
+</div>
+
   <div id="diagnosi" class="ddwrap"><h3>Cosa guarda la due diligence</h3><p>Numeri del gestionale e del bilancio, più colloqui con chi lavora nei reparti. Per ogni area, una domanda chiave.</p><div class="dd" id="dd"></div></div>
 </div></section>
 
@@ -482,7 +554,8 @@ const sg=[
  ["Rete di vendita",["Agenti, venditori interni o distributori: il mix giusto","Selezione, mandati, provvigioni e territori","Obiettivi, indicatori e affiancamento sul campo"]],
  ["Processo, prezzi e strumenti",["Fasi della trattativa e regole chiare","Listini, sconti e margine per cliente e prodotto","CRM usato davvero, con l'I.A. dove serve"]]
 ];
-document.getElementById('sgrid').innerHTML=sg.map(c=>`<div class="scard"><h3>${c[0]}</h3><ul>${c[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const sex=['mercato','concorrenti','margini'];
+document.getElementById('sgrid').innerHTML=sg.map((c,i)=>`<div class="scard"><h3>${c[0]}</h3><ul>${c[1].map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="exlink" onclick="openEx('${sex[i]}')">Vedi un esempio →</button></div>`).join('');
 const posts=[["rete-di-vendita-agenti-venditori-distributori", "Vendite", "Rete di vendita: agenti, venditori interni o distributori?", "Come costruire una rete di vendita in una PMI: pro e contro di agenti plurimandatari, venditori interni e distributori, come scegliere il mix giusto e come farla funzionare."], ["due-diligence-aziendale-pmi", "La diagnosi", "Due diligence aziendale per PMI: cos'è e quando serve", "Cos'è una due diligence aziendale per una PMI, cosa analizza reparto per reparto, quando conviene farla anche se non stai vendendo l'azienda e cosa ottieni alla fine."], ["controllo-di-gestione-pmi", "Numeri", "Controllo di gestione nelle PMI: da dove partire", "Differenza tra contabilità e controllo di gestione, quali indicatori servono davvero a una PMI, come costruire budget e reporting senza sistemi complicati ed errori da evitare."]];
 document.getElementById('bt').innerHTML=posts.map(p=>`<a class="post" href="blog/${p[0]}/"><div class="tag">${p[1]}</div><h3>${p[2]}</h3><p>${p[3]}</p></a>`).join('');
 const flow=[
@@ -513,7 +586,8 @@ const tools=[
   ["","Digitalizzazione","Scelta e uso corretto di gestionale, CRM e strumenti per magazzino e produzione."],
  ["ai","Intelligenza artificiale (I.A.)","Assistenti e automatismi per il lavoro ripetitivo su documenti, mail e dati: bozze di offerte, lettura di fatture e DDT, risposte dai manuali tecnici. Non decide al posto delle persone e la propongo solo dove la diagnosi mostra che conviene."]
 ];
-document.getElementById('tools').innerHTML=tools.map(t=>`<div class="tool ${t[0]}">${t[0]?'<div class="tag">Anche questo, quando serve</div>':''}<h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('');
+const tex={'Organizzazione e processi':'strategia','Produttività ed efficienza':'flusso','Controllo di gestione':'cruscotto','Digitalizzazione':'riordino','Intelligenza artificiale (I.A.)':'ia'};
+document.getElementById('tools').innerHTML=tools.map(t=>`<div class="tool ${t[0]}">${t[0]?'<div class="tag">Anche questo, quando serve</div>':''}<h3>${t[1]}</h3><p>${t[2]}</p>${tex[t[1]]?`<button type="button" class="exlink" onclick="openEx('${tex[t[1]]}')">Vedi un esempio →</button>`:''}</div>`).join('');
 
 
 const cases=[
@@ -561,6 +635,147 @@ f.addEventListener('submit',async e=>{
 });
 }
 </script>
+<script>
+{
+const T=[["cruscotto","Cruscotto della direzione"],["margini","Margine per cliente"],["cassa","Cassa a 13 settimane"],["mercato","Analisi di mercato"],["concorrenti","Mappa dei concorrenti"],["strategia","Visione e strategia"],["flusso","Flusso di un ordine"],["riordino","Algoritmo di riordino"],["ia","Intelligenza artificiale"]];
+const fmt=(n,d=0)=>n.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const C={g:'#7dbb00',y:'#e3a21a',r:'#c8462b',ink:'#1f2c33',mut:'#9aa6ab',lime:'#5d7a00',teal:'#1D9E75',vio:'#534AB7'};
+const P={};
+P.cruscotto=()=>{
+ const m=['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov'];
+ const bud=[900,980,1080,1040,1100,1120,1150,620,1060,1140,1100],act=[880,1010,1050,990,1080,1060,1090,600,1010,1050,1000];
+ const W=640,H=230,x0=40,bw=(W-x0-10)/m.length,mx=1250,y=v=>H-28-(v/mx)*(H-50);
+ let s=`<svg class="ech" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fatturato mensile contro budget">`;
+ [0,400,800,1200].forEach(v=>s+=`<line x1="${x0}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#d9dfe1"/><text x="0" y="${y(v)+4}">${v}</text>`);
+ m.forEach((n,i)=>{const cx=x0+i*bw;const c=act[i]>=bud[i]?C.g:act[i]>=bud[i]*.95?C.y:C.r;s+=`<rect x="${cx+bw*.18}" y="${y(act[i])}" width="${bw*.64}" height="${y(0)-y(act[i])}" fill="${c}" opacity=".85"/><line x1="${cx+bw*.08}" x2="${cx+bw*.92}" y1="${y(bud[i])}" y2="${y(bud[i])}" stroke="${C.ink}" stroke-width="2"/><text x="${cx+bw/2}" y="${H-10}" text-anchor="middle">${n}</text>`});
+ s+=`<text x="${W-150}" y="14" class="t">— budget   ▮ fatturato (k€)</text></svg>`;
+ return `<h3>Cruscotto della direzione</h3><p class="sub">Aggiornato ogni lunedì mattina dai dati del gestionale. Sei numeri, un grafico, le tre cose da guardare questa settimana.</p>
+ <div class="kp">
+ <div class="y"><small>Fatturato da inizio anno</small><b>10,8 M€</b><span>budget 11,3 · −4,2%</span></div>
+ <div class="r"><small>Margine di contribuzione</small><b>29,6%</b><span>budget 31,0% · −1,4 pt</span></div>
+ <div class="r"><small>Giorni medi di incasso</small><b>81</b><span>obiettivo 70</span></div>
+ <div class="y"><small>Giorni di scorta a magazzino</small><b>104</b><span>obiettivo 85</span></div>
+ <div class="y"><small>Consegne puntuali e complete</small><b>87%</b><span>obiettivo 95%</span></div>
+ <div class="g"><small>Portafoglio ordini</small><b>1,9 M€</b><span>circa 8 settimane di lavoro</span></div></div>
+ <div class="two"><div class="box"><h4>Fatturato mensile contro budget</h4>${s}</div>
+ <div class="box"><h4>Le segnalazioni della settimana</h4>
+ <div class="alert"><span class="dot" style="background:${C.r}"></span><span>Famiglia «raccorderia»: margine sceso al 18% in tre mesi. Sconto medio concesso salito dal 9 al 14%.</span></div>
+ <div class="alert"><span class="dot" style="background:${C.r}"></span><span>Due clienti con fatture scadute da oltre 60 giorni per 48.000 € complessivi.</span></div>
+ <div class="alert"><span class="dot" style="background:${C.y}"></span><span>4 ordini in ritardo, tutti per lo stesso fornitore di barre in acciaio.</span></div>
+ <div class="alert"><span class="dot" style="background:${C.g}"></span><span>Nuovo cliente nel settore alimentare: primo ordine da 36.000 €.</span></div></div></div>
+ <p class="ins">Cosa dice: <b>il fatturato tiene, il margine no</b>. Il problema non è vendere di più ma vendere meglio: sconti e una famiglia di prodotti da rivedere.</p>`};
+P.margini=()=>{
+ const cl=[["Cliente A · costruttore macchine",1420,34,"tg"],["Cliente B · automazione",980,31,"tg"],["Cliente C · oleodinamica",860,22,"ty"],["Cliente D · rivenditore",740,12,"tr"],["Cliente E · impianti alimentari",520,36,"tg"],["Cliente F · macchine agricole",470,27,"ty"],["Cliente G · rivenditore",410,8,"tr"],["Altri 180 clienti",5400,30,"ty"]];
+ const pts=[0,18,42,63,82,98,112,124,133,139,142,142,140,136,130,122,113,106,100];
+ const W=600,H=200,x=i=>40+i*(W-60)/(pts.length-1),y=v=>H-25-v*(H-45)/150;
+ let w=`<svg class="ech" viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva del margine cumulato per cliente"><line x1="40" x2="${W-20}" y1="${y(100)}" y2="${y(100)}" stroke="#d9dfe1" stroke-dasharray="4 4"/><text x="0" y="${y(100)+4}">100%</text><text x="0" y="${y(142)+4}">142%</text>`;
+ w+=`<polyline fill="none" stroke="${C.teal}" stroke-width="3" points="${pts.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><circle cx="${x(10)}" cy="${y(142)}" r="5" fill="${C.r}"/><text x="${x(10)+8}" y="${y(142)-8}" class="t">qui il margine smette di crescere</text><text x="40" y="${H-6}">clienti dal più al meno redditizio →</text></svg>`;
+ return `<h3>Margine per cliente</h3><p class="sub">Il margine vero, dopo sconti, trasporti, campionature e tempo dei commerciali. È quasi sempre la sorpresa più grande della due diligence.</p>
+ <div class="two"><div class="box"><table class="etbl"><tr><th>Cliente</th><th class="n">Fatturato k€</th><th class="n">Margine</th></tr>${cl.map(c=>`<tr><td>${c[0]}</td><td class="n">${fmt(c[1])}</td><td class="n"><span class="tag ${c[3]}">${c[2]}%</span></td></tr>`).join('')}</table></div>
+ <div class="box"><h4>La «curva della balena»</h4>${w}<p style="font-size:13px;color:var(--mute);margin:6px 0 0">Il 60% dei clienti genera il 142% del margine. Gli altri ne bruciano il 42%.</p></div></div>
+ <div class="box" style="margin-top:18px"><h4>Prova tu: se riduci lo sconto medio di qualche punto</h4>
+ <div class="sl"><span>Sconto medio oggi 12% → riduzione di</span><input type="range" min="0" max="4" step="0.5" value="1" id="sc" aria-label="Punti di sconto in meno"><b id="scv">1 punto</b></div>
+ <div class="sl"><span>Margine</span><span class="big" id="mg"></span><span style="color:var(--mute)">in più all'anno:</span><span class="big" id="eu" style="color:var(--lime2)"></span></div>
+ <p style="font-size:13px;color:var(--mute);margin:4px 0 0">Calcolo a volumi invariati, su 11,8 M€ di fatturato annuo con margine del 29,6%.</p></div>
+ <p class="ins">Cosa dice: <b>due rivenditori valgono il 10% del fatturato ma quasi niente di margine</b>. Prima di cercare nuovi clienti conviene rinegoziare con loro, o servirli in un altro modo.</p>`};
+P.cassa=()=>{
+ const wk=[420,380,150,90,210,260,-180,-120,40,110,60,-250,-90],lab=['21/12','28/12','4/1','11/1','18/1','25/1','1/2','8/2','15/2','22/2','1/3','8/3','15/3'];
+ const W=640,H=230,x0=44,bw=(W-x0-10)/wk.length,y=v=>110-v*0.17;
+ let s=`<svg class="ech" viewBox="0 0 ${W} ${H}" role="img" aria-label="Saldo di cassa previsto per settimana"><line x1="${x0}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#9aa6ab"/><line x1="${x0}" x2="${W}" y1="${y(-400)}" y2="${y(-400)}" stroke="${C.r}" stroke-dasharray="5 4"/><text x="0" y="${y(-400)+4}">−400</text><text x="0" y="${y(0)+4}">0</text><text x="0" y="${y(400)+4}">400</text><text x="${W-170}" y="${y(-400)-6}" style="fill:${C.r}">fido bancario: −400 k€</text>`;
+ wk.forEach((v,i)=>{const cx=x0+i*bw+bw*.15,c=v>=0?C.teal:v>-200?C.y:C.r;s+=`<rect x="${cx}" y="${Math.min(y(v),y(0))}" width="${bw*.7}" height="${Math.abs(y(v)-y(0))}" fill="${c}"/>`;if(i%2===0)s+=`<text x="${cx+bw*.35}" y="${H-6}" text-anchor="middle">${lab[i]}</text>`});
+ s+=`</svg>`;
+ return `<h3>Previsione di cassa a 13 settimane</h3><p class="sub">Incassi attesi dalle scadenze dei clienti, pagamenti a fornitori, stipendi, F24 e rate. Si aggiorna ogni settimana e si guarda prima di decidere un acquisto importante.</p>
+ <div class="two"><div class="box"><h4>Saldo previsto per settimana (k€)</h4>${s}</div>
+ <div class="box"><h4>Le settimane da guardare</h4>
+ <div class="alert"><span class="dot" style="background:${C.y}"></span><span><b>Inizio febbraio:</b> F24 di gennaio e pagamento dell'acciaio comprato a novembre. Saldo a −180 k€, dentro il fido.</span></div>
+ <div class="alert"><span class="dot" style="background:${C.r}"></span><span><b>Metà marzo:</b> rata del leasing della nuova macchina e saldo IVA. Si scende a −250 k€.</span></div>
+ <div class="alert"><span class="dot" style="background:${C.g}"></span><span><b>Azione:</b> sollecitare 120 k€ di crediti scaduti ora alza tutte le settimane successive.</span></div></div></div>
+ <p class="ins">Cosa dice: <b>l'azienda guadagna ma la cassa è tirata</b>, perché incassa a 81 giorni e tiene 104 giorni di scorta. Il problema si vede con due mesi di anticipo, non quando la banca chiama.</p>`};
+P.mercato=()=>{
+ const sg=[["Automazione industriale",380,6.1,0.8],["Macchine agricole",210,2.0,2.1],["Oleodinamica",260,-1.2,1.6],["Impianti alimentari",150,5.2,0.4],["Ricambi e aftermarket",90,3.4,1.2]];
+ const W=620,H=260,x=v=>70+(v+2)*(W-110)/9,y=v=>H-40-v*(H-70)/2.4;
+ let s=`<svg class="ech" viewBox="0 0 ${W} ${H}" role="img" aria-label="Segmenti per crescita e quota"><line x1="${x(0)}" x2="${x(0)}" y1="20" y2="${H-40}" stroke="#d9dfe1"/><line x1="50" x2="${W-20}" y1="${H-40}" y2="${H-40}" stroke="#9aa6ab"/><text x="${W-140}" y="${H-18}">crescita annua del mercato →</text><text x="0" y="30">tua quota ↑</text>`;
+ sg.forEach(g=>{const r=Math.sqrt(g[1])*1.6;s+=`<circle cx="${x(g[2])}" cy="${y(g[3])}" r="${r}" fill="${g[2]>4&&g[3]<1?C.lime:C.mut}" opacity=".35" stroke="${g[2]>4&&g[3]<1?C.lime:C.mut}"/><text x="${x(g[2])}" y="${y(g[3])+4}" text-anchor="middle" class="t">${g[0]}</text>`});
+ s+=`</svg>`;
+ return `<h3>Analisi di mercato</h3><p class="sub">I settori dei tuoi clienti nell'area Trentino–Veneto–Lombardia: quanto valgono, quanto crescono e quanto pesi tu. Dati da fonti pubbliche, associazioni di settore e dal tuo gestionale.</p>
+ <div class="two"><div class="box">${s}<p style="font-size:13px;color:var(--mute);margin:0">Dimensione del cerchio = valore del mercato di componenti nell'area.</p></div>
+ <div class="box"><table class="etbl"><tr><th>Segmento</th><th class="n">Mercato M€</th><th class="n">Crescita</th><th class="n">Tua quota</th></tr>${sg.map(g=>`<tr><td>${g[0]}</td><td class="n">${g[1]}</td><td class="n">${g[2]>0?'+':''}${fmt(g[2],1)}%</td><td class="n">${fmt(g[3],1)}%</td></tr>`).join('')}</table></div></div>
+ <p class="ins">Cosa dice: <b>metà del fatturato viene da oleodinamica e agricolo</b>, che crescono poco o calano. Automazione e alimentare crescono più del 5% e lì sei quasi assente: sono i due mercati su cui costruire la rete di vendita.</p>`};
+P.concorrenti=()=>{
+ const cs=[["Concorrente A · grande gruppo",118,4,"Gamma enorme, catalogo online"],["Concorrente B · tedesco",125,12,"Qualità riconosciuta, poco flessibile"],["Concorrente C · locale",92,9,"Prezzo basso, servizio debole"],["Concorrente D · importatore",80,25,"Prezzo bassissimo, tempi lunghi"],["La tua azienda",100,7,"Lavorazioni su misura, tecnici disponibili"]];
+ const W=620,H=250,x=v=>60+(v-75)*(W-90)/55,y=v=>30+v*(H-70)/27;
+ let s=`<svg class="ech" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mappa di posizionamento prezzo e tempi di consegna"><line x1="50" x2="${W-20}" y1="${H-35}" y2="${H-35}" stroke="#9aa6ab"/><line x1="50" x2="50" y1="20" y2="${H-35}" stroke="#9aa6ab"/><text x="${W-200}" y="${H-12}">prezzo (indice, tu = 100) →</text><text x="0" y="16">consegna più rapida ↑</text>`;
+ s+=`<rect x="${x(100)}" y="${y(1)}" width="${x(118)-x(100)}" height="${y(5)-y(1)}" fill="${C.lime}" opacity=".12" stroke="${C.lime}" stroke-dasharray="4 4"/><text x="${x(101)}" y="${y(1)+14}" style="fill:${C.lime}">spazio libero: su misura e veloce</text>`;
+ cs.forEach(c=>{const me=c[0]==='La tua azienda';s+=`<circle cx="${x(c[1])}" cy="${y(c[2])}" r="${me?11:8}" fill="${me?'#D85A30':'#9aa6ab'}"/><text x="${x(c[1])+(c[1]>115?-14:14)}" y="${y(c[2])+4}" ${c[1]>115?'text-anchor="end"':''} class="${me?'t':''}">${c[0].split(' · ')[0]}</text>`});
+ s+=`</svg>`;
+ return `<h3>Mappa dei concorrenti</h3><p class="sub">Prezzo e tempi di consegna reali, ricostruiti da listini, offerte perse e interviste ai clienti. La domanda è sempre la stessa: perché un cliente sceglie te?</p>
+ <div class="two"><div class="box">${s}</div>
+ <div class="box"><table class="etbl"><tr><th>Chi</th><th class="n">Prezzo</th><th class="n hm">Consegna gg</th><th class="hm">Punto forte</th></tr>${cs.map(c=>`<tr${c[0]==='La tua azienda'?' style="font-weight:600"':''}><td>${c[0]}</td><td class="n">${c[1]}</td><td class="n hm">${c[2]}</td><td class="hm">${c[3]}</td></tr>`).join('')}</table></div></div>
+ <p class="ins">Cosa dice: <b>sul prezzo non vinci contro l'importatore e non devi provarci</b>. Puoi stare sopra di qualche punto se garantisci consegna in 5 giorni sulle lavorazioni su misura: nessuno oggi lo fa.</p>`};
+P.strategia=()=>`<h3>Visione e strategia su una pagina</h3><p class="sub">Dalla direzione ai numeri, ai nomi e alle scadenze. Si scrive con l'imprenditore in due mezze giornate e si rivede ogni trimestre.</p>
+ <div class="vs"><div class="vc" style="background:var(--dark);color:#fff"><b style="color:var(--lime)">Visione al 2030</b>Diventare il partner di riferimento per le lavorazioni su misura nell'automazione e negli impianti alimentari del Nord-Est, con un'azienda che funziona anche senza il titolare in ogni decisione.</div>
+ <div class="vrow"><div class="vc"><b>Obiettivo 1 · Crescere dove cresce il mercato</b>Automazione e alimentare dal 12% al 35% del fatturato.<span class="kpi">Indicatore: fatturato per segmento, mensile</span></div>
+ <div class="vc"><b>Obiettivo 2 · Margine prima del volume</b>Margine di contribuzione dal 29,6% al 33%.<span class="kpi">Indicatore: margine per cliente e famiglia</span></div>
+ <div class="vc"><b>Obiettivo 3 · Un'azienda che non dipende da una persona</b>Direttore commerciale e responsabile di produzione con deleghe scritte.<span class="kpi">Indicatore: decisioni che passano dal titolare</span></div></div>
+ <div class="vrow"><div class="vc"><b>Primi 90 giorni</b>Due agenti con esperienza in automazione · listino e tempi di consegna dedicati · 20 visite a nuovi clienti<span class="kpi">Responsabile: titolare + agenti</span></div>
+ <div class="vc"><b>Primi 90 giorni</b>Regole sugli sconti con limiti per ruolo · revisione dei due rivenditori in perdita · listino raccorderia<span class="kpi">Responsabile: ufficio commerciale</span></div>
+ <div class="vc"><b>Primi 90 giorni</b>Profilo e ricerca del direttore commerciale · mappa delle decisioni e deleghe<span class="kpi">Responsabile: titolare</span></div></div></div>
+ <p class="ins">Cosa dice: <b>tre obiettivi, non dieci</b>. Ognuno ha un numero di partenza, un traguardo, un responsabile e un'azione da fare lunedì.</p>`;
+P.flusso=()=>{
+ const st=[["Ricezione ordine",0.3,1],["Verifica tecnica",0.7,2],["Pianificazione",0.3,3],["Attesa materiale",0,2],["Lavorazione",5.5,1.5],["Controllo e spedizione",1,1.5]];
+ const tot=st.reduce((a,s)=>a+s[2],0),W=640,sc=(W-20)/tot;let xx=10;
+ let s=`<svg class="ech" viewBox="0 0 ${W} 150" role="img" aria-label="Tempi di lavoro e di attesa di un ordine">`;
+ st.forEach((g,i)=>{const w=g[2]*sc,wk=g[1]/8*sc;s+=`<rect x="${xx}" y="40" width="${w-3}" height="34" fill="#d9dfe1"/><rect x="${xx}" y="40" width="${Math.max(wk,g[1]?3:0)}" height="34" fill="${C.teal}"/><text x="${xx+3}" y="${i%2?108:28}" class="t">${g[0]}</text><text x="${xx+3}" y="${i%2?124:92}">${fmt(g[2],1)} gg</text>`;xx+=w});
+ s+=`<text x="10" y="146">■ verde: lavoro effettivo · grigio: attesa</text></svg>`;
+ return `<h3>Flusso di un ordine, dall'arrivo alla spedizione</h3><p class="sub">Si segue un ordine vero, passo per passo, cronometrando il lavoro e le attese. È il primo esercizio Lean ed è quasi sempre illuminante.</p>
+ <div class="box">${s}</div>
+ <div class="kp" style="margin-top:18px;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="r"><small>Tempo totale di attraversamento</small><b>11 giorni</b><span>il cliente aspetta questo</span></div><div class="g"><small>Lavoro effettivo</small><b>7,8 ore</b><span>circa 1 giorno</span></div><div class="y"><small>Quota di valore aggiunto</small><b>9%</b><span>il resto è attesa</span></div></div>
+ <p class="ins">Cosa dice: <b>la lavorazione non è il collo di bottiglia</b>. L'ordine aspetta 6 giorni negli uffici, tra verifica tecnica e pianificazione. Regole chiare e una pianificazione settimanale possono portare la consegna a 5 giorni, ed è proprio il vantaggio che serve contro i concorrenti.</p>`};
+P.riordino=()=>{
+ const it=[["Barra tonda C40 Ø30","A",640,95,12,180,"Riordina 1.300 m","ty"],["Raccordo 1/2\" inox","A",210,40,20,90,"Urgente: 900 pz","tr"],["Tubo 40x40 S235","B",1850,60,10,120,"Non ordinare","tg"],["O-ring NBR 20x2","C",5200,310,7,700,"Non ordinare","tg"],["Profilo alluminio 6060","B",120,35,15,105,"Riordina 600 m","ty"]];
+ return `<h3>Algoritmo di riordino</h3><p class="sub">Ogni mattina legge giacenze, consumi e tempi dei fornitori dal gestionale e propone cosa ordinare. Chi compra controlla e approva: niente scorte inutili, niente fermi macchina.</p>
+ <div class="box"><table class="etbl"><tr><th>Articolo</th><th class="hm">Classe</th><th class="n">Giacenza</th><th class="n hm">Consumo/gg</th><th class="n hm">Consegna gg</th><th class="n hm">Punto di riordino</th><th>Proposta</th></tr>
+ ${it.map(r=>{const pr=Math.round(r[3]*r[4]*1)+Math.round(r[5]*0);return `<tr><td>${r[0]}</td><td class="hm">${r[1]}</td><td class="n">${fmt(r[2])}</td><td class="n hm">${fmt(r[3])}</td><td class="n hm">${r[4]}</td><td class="n hm">${fmt(r[3]*r[4]+r[5])}</td><td><span class="tag ${r[7]}">${r[6]}</span></td></tr>`}).join('')}</table></div>
+ <div class="two"><div class="box"><h4>La regola</h4><p style="margin:0;font-size:15px">Punto di riordino = consumo medio giornaliero × giorni di consegna del fornitore + scorta di sicurezza. La scorta di sicurezza cresce con la variabilità dei consumi e con l'importanza dell'articolo (classe A, B, C).</p></div>
+ <div class="box"><h4>Cosa cambia</h4><p style="margin:0;font-size:15px">Articoli di classe C non si controllano più a mano. Su quelli di classe A l'attenzione è quotidiana. Obiettivo realistico: da 104 a 85 giorni di scorta in un anno, liberando cassa.</p></div></div>`};
+P.ia=()=>`<h3>Intelligenza artificiale: dalla mail all'offerta</h3><p class="sub">Uno dei casi in cui conviene davvero: richieste di preventivo che arrivano per mail, ognuna diversa. L'I.A. legge, cerca nel listino e nello storico, e prepara la bozza. Il commerciale controlla e invia.</p>
+ <div class="mail"><div><div class="kick">La mail del cliente</div><pre>Buongiorno,
+ci servirebbero 400 raccordi a T da 1/2" in inox, come quelli dell'ordine di settembre, più 150 da 3/4".
+Consegna entro fine mese a Rovereto. Ci fate sapere prezzo e tempi?
+Grazie, Ufficio acquisti</pre></div>
+ <div class="out"><div class="kick">La bozza preparata in 30 secondi</div><pre>Gentile Ufficio acquisti,
+grazie per la richiesta. Le proponiamo:
+• Raccordo a T 1/2" inox AISI 316 – 400 pz – 4,85 €/pz (stesso prezzo dell'ordine 2381 di settembre)
+• Raccordo a T 3/4" inox AISI 316 – 150 pz – 7,20 €/pz
+Consegna: 8 giorni lavorativi, franco Rovereto.
+⚠ Da verificare: giacenza 3/4" sufficiente solo per 90 pz.</pre></div></div>
+ <p class="ins">Cosa cambia: <b>da 25 minuti a 5 minuti per offerta</b>, con prezzi coerenti con lo storico del cliente e i problemi di disponibilità segnalati prima di rispondere.</p>`;
+const PH=[["Fase 1 · Diagnosi","Due diligence",["margini","mercato","concorrenti","flusso","cassa"]],["Fase 2 · Terapia","Piano d'intervento",["strategia"]],["Fase 3 · Cura","Messa in pratica",["riordino","ia"]],["Fase 4 · Controllo","Verifica dei risultati",["cruscotto"]]];
+const name=Object.fromEntries(T);
+const HOW={
+cruscotto:[["Scelgo con te 6–8 numeri che guidano davvero l'azienda, non 40","Collego i dati del gestionale: fatture, ordini, magazzino, scadenze","Fissiamo per ogni numero un obiettivo e una soglia di allarme","Ogni lunedì il cruscotto arriva in automatico; una volta al mese lo leggiamo insieme"],["Riunione di direzione di 45 minuti, sempre sullo stesso cruscotto","Ogni segnalazione rossa ha un nome e una data per la risposta","Confronto prima/dopo sugli indicatori fissati nella diagnosi"]],
+margini:[["Estraggo 2–3 anni di fatture e note di credito dal gestionale","Aggiungo i costi che il gestionale non attribuisce: trasporti, campionature, tempo dei commerciali","Calcolo il margine per cliente, prodotto e famiglia, e lo ordino dal migliore al peggiore","Ne parlo con i commerciali: spesso conoscono il problema, ma nessuno l'ha mai messo in numeri"],["Regole sugli sconti, con limiti diversi per ruolo","Listino rivisto sulle famiglie in perdita","Per i rivenditori in perdita: rinegoziare, minimi d'ordine, o servirli in modo più economico"]],
+cassa:[["Raccolgo scadenze dei clienti e dei fornitori, stipendi, F24, rate e leasing","Costruisco la previsione settimana per settimana, con gli incassi «realistici», non quelli da contratto","Confronto con gli affidamenti bancari e trovo le settimane critiche","La aggiorniamo ogni lunedì in 20 minuti con l'amministrazione"],["Sollecito strutturato dei crediti scaduti","Condizioni di pagamento riviste con i clienti peggiori","Scorte ridotte sugli articoli che girano poco, per liberare cassa"]],
+mercato:[["Divido il fatturato per settore dei clienti, non per prodotto","Stimo dimensione e crescita di ogni settore nell'area, da fonti pubbliche e associazioni","Intervisto 8–10 clienti: perché comprano, cosa cambierà nei prossimi anni","Metto insieme crescita del mercato e posizione attuale dell'azienda"],["Scegliere 1–2 settori su cui puntare, e dirlo chiaramente","Agenti o venditori con esperienza in quei settori","Offerta e materiali di vendita pensati per quei clienti"]],
+concorrenti:[["Raccolgo listini, offerte perse e vinte degli ultimi 12 mesi","Chiedo a clienti ed ex clienti con chi ci confrontano e perché","Mappo prezzo, tempi di consegna, servizio e gamma dei 4–5 concorrenti principali","Cerco lo spazio che nessuno occupa bene"],["Posizionamento chiaro: «su misura, in 5 giorni»","Prezzi più alti dove il servizio vale, più aggressivi dove si gioca sul prezzo","Argomenti di vendita per i commerciali, concorrente per concorrente"]],
+flusso:[["Scelgo 3–4 ordini veri e li seguo dall'arrivo alla spedizione","Cronometro il lavoro effettivo e le attese, ufficio per ufficio","Disegno il flusso con le persone che ci lavorano, non da solo","Individuo dove l'ordine si ferma e perché"],["Verifica tecnica con regole e tempi definiti","Pianificazione settimanale della produzione","Indicatore del tempo di attraversamento, seguito ogni settimana"]],
+strategia:[["Parto dai risultati della diagnosi: numeri, mercato, persone","Due mezze giornate con l'imprenditore per scrivere visione e obiettivi","Per ogni obiettivo: un numero di partenza, un traguardo, un responsabile","Traduco tutto in azioni per i primi 90 giorni, con budget e scadenze"],["Una pagina condivisa con i responsabili","Revisione trimestrale degli obiettivi","Priorità chiare anche per dire di no alle opportunità che distraggono"]],
+riordino:[["Classifico gli articoli in A, B e C per valore e frequenza di consumo","Misuro consumi reali e tempi di consegna dei fornitori, non quelli dichiarati","Calcolo punto di riordino e scorta di sicurezza per ogni articolo","Metto la regola nel gestionale o in un piccolo strumento che gira ogni mattina"],["Proposte d'ordine automatiche, approvate da chi compra","Meno capitale fermo a magazzino","Meno urgenze e meno fermi per materiale mancante"]],
+ia:[["Raccolgo 50–100 richieste di preventivo vere degli ultimi mesi","Verifico che listini e storico ordini siano affidabili: senza dati puliti l'I.A. sbaglia","Configuro l'assistente e lo provo affiancato ai commerciali per qualche settimana","Misuriamo tempi e errori prima e dopo, e decidiamo se tenerlo"],["Bozze di offerta in pochi minuti, sempre controllate da una persona","Prezzi coerenti con lo storico del cliente","Più tempo dei commerciali per visitare clienti"]]};
+const tabs=document.getElementById('etabs'),pan=document.getElementById('epanel'),ph=document.getElementById('phtabs');
+ph.innerHTML=PH.map((p,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}"><small>${p[0]}</small><b>${p[1]}</b></button>`).join('');
+function phase(i,k){ph.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));const ks=PH[i][2];
+ tabs.innerHTML=ks.length>1?ks.map(x=>`<button role="tab" id="et-${x}">${name[x]}</button>`).join(''):'';tabs.style.display=ks.length>1?'flex':'none';
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.id.slice(3)));show(k&&ks.includes(k)?k:ks[0])}
+ph.querySelectorAll('button').forEach(b=>b.onclick=()=>phase(+b.dataset.i));
+function show(k){const h=HOW[k];pan.innerHTML=P[k]()+(h?`<div class="how2"><div><h4>Come ci arrivo</h4><ol>${h[0].map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h4>Possibili soluzioni</h4><ul>${h[1].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`:'')+'<p class="disc">Esempio illustrativo: azienda e dati di fantasia, verosimili.</p>';tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.id==='et-'+k));
+ if(k==='margini'){const sc=document.getElementById('sc'),R=11.8e6,d=.12,mr=.296;const up=()=>{const x=+sc.value/100,f=(1-d+x)/(1-d),R2=R*f,m2=1-(R*(1-mr))/R2;document.getElementById('scv').textContent=fmt(+sc.value,1).replace(',0','')+(sc.value=='1'?' punto':' punti');document.getElementById('mg').textContent=fmt(m2*100,1)+'%';document.getElementById('eu').textContent='+ '+fmt(Math.round((R2-R)/1000))+' k€'};sc.oninput=up;up()}}
+window.openEx=k=>{const i=PH.findIndex(p=>p[2].includes(k));phase(i,k);document.getElementById('esempi').scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('#flow li').forEach((li,i)=>{li.insertAdjacentHTML('beforeend','<span class="see">Vedi un esempio</span>');li.onclick=()=>{phase(i);document.getElementById('esempi').scrollIntoView({behavior:'smooth'})}});
+phase(0);
+}
+</script>
+
 <script>
 {const b=document.getElementById('burger'),m=document.getElementById('mnav');
 b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
