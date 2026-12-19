@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Che imprenditore sei? Il gioco in 60 secondi · Steconsult</title>
+<meta name="description" content="12 carte, sì o no, 60 secondi. Scopri che tipo di imprenditore sei: il pompiere, il pilota automatico, il venditore nato o il regista. E la prima mossa per crescere.">
+<link rel="canonical" href="https://steconsult.it/check-up/gioco/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Che imprenditore sei? Scoprilo in 60 secondi">
+<meta property="og:description" content="Pompiere, pilota automatico, venditore nato o regista? 12 carte, sì o no.">
+<meta property="og:url" content="https://steconsult.it/check-up/gioco/">
+<meta property="og:locale" content="it_IT">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eef2f3;--mute:#a3afb4;--dark:#1f2c33;--dark2:#142026;--lime:#d3f36b;--rule:#33424a;--red:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--dark2);color:var(--ink);font:17px/1.5 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0 0 .5em;letter-spacing:-.025em}
+a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px max(5vw,16px)}
+.logo{font-size:21px;letter-spacing:-.03em;text-decoration:none;font-weight:500}.logo b{font-weight:700}.logo i{display:inline-block;width:8px;height:8px;background:var(--lime);margin-left:2px}
+header small{color:var(--mute);font-size:14px}
+main{max-width:520px;margin:0 auto;padding:0 16px 40px}
+.scr{display:none;animation:in .35s ease}.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kick{font-size:13px;font-weight:600;color:var(--lime);letter-spacing:.02em;margin:18px 0 10px}
+.intro h1{font-size:clamp(40px,10vw,58px)}.intro h1 em{font-style:normal;color:var(--lime);display:block}
+.intro p{color:#cdd6d9}
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 26px}
+.chars div{background:var(--dark);padding:14px;border-top:3px solid var(--c)}
+.chars b{display:block;font-size:16px}.chars span{font-size:13px;color:var(--mute)}
+.go{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:58px;border:0;background:var(--lime);color:#141b1f;font:700 18px "Inter Tight",sans-serif;cursor:pointer}
+.go:active{transform:scale(.98)}
+.fine{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+/* gioco */
+.top{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;font-size:14px;color:var(--mute)}
+.bar{height:6px;background:var(--rule);margin-bottom:18px}.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.deck{position:relative;height:min(62vh,440px);touch-action:pan-y;user-select:none}
+.cd{position:absolute;inset:0;background:var(--dark);border:1px solid var(--rule);padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;will-change:transform;cursor:grab}
+.cd.back{transform:scale(.95) translateY(14px);opacity:.55;pointer-events:none}
+.cd .n{font-size:14px;font-weight:600;color:var(--lime)}
+.cd .t{font-size:clamp(25px,6.4vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.cd .h{font-size:14px;color:var(--mute)}
+.stamp{position:absolute;top:24px;padding:6px 14px;font-weight:800;font-size:22px;border:3px solid;opacity:0;transform:rotate(-10deg)}
+.stamp.si{right:22px;color:var(--lime)}.stamp.no{left:22px;color:var(--red);transform:rotate(10deg)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.btns button{min-height:62px;font:700 20px "Inter Tight",sans-serif;cursor:pointer;border:2px solid;background:transparent}
+.bno{color:var(--red);border-color:var(--red)}.bsi{color:#141b1f;background:var(--lime)!important;border-color:var(--lime)}
+.btns button:active{transform:scale(.97)}
+.tip{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+/* risultato */
+.res .badge{background:var(--c);color:#141b1f;padding:26px 22px;margin:14px 0 18px}
+.res .badge small{font-weight:600;font-size:14px;opacity:.75}
+.res .badge h1{font-size:clamp(38px,10vw,52px);margin:.1em 0 .2em}
+.res .badge p{margin:0;font-size:17px;font-weight:500}
+.mix{background:var(--dark);padding:18px 20px;margin-bottom:14px}
+.mix h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:12px}
+.row{display:grid;grid-template-columns:130px 1fr 42px;align-items:center;gap:10px;font-size:14px;margin:7px 0}
+.row .tr{height:8px;background:var(--rule)}.row .tr i{display:block;height:100%;background:var(--c);width:0;transition:width .8s .2s}
+.row b{text-align:right}
+.box{background:var(--dark);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--c)}
+.box h3{font-size:16px;margin-bottom:6px;color:var(--c)}.box p{margin:0;color:#d6dde0}
+.lead{background:var(--ink);color:#141b1f;padding:22px 20px;margin:22px 0 14px}
+.lead h2{font-size:24px;margin-bottom:6px}.lead>p{margin:0 0 14px;color:#3c4a51;font-size:15px}
+.lead label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:#3c4a51}
+.lead input{width:100%;font:inherit;padding:12px;border:1px solid #c9d0d3;background:#fff;color:#141b1f}
+.lead .pv{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;margin-top:12px}.lead .pv input{width:auto;margin-top:3px}
+.lead .go{margin-top:14px;background:#141b1f;color:var(--lime)}
+.ok{display:none;background:var(--lime);color:#141b1f;padding:18px 20px;margin:14px 0;font-weight:600}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}
+.share a,.share button{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:600 15px "Inter Tight",sans-serif;text-decoration:none;cursor:pointer}
+.more{font-size:15px;color:var(--mute);text-align:center}.more a{color:var(--lime)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/">Michele <b>Stefan</b><i></i></a><small>Steconsult</small></header>
+<main>
+
+<section class="scr intro on" id="s0">
+  <div class="kick">Il gioco per imprenditori · 60 secondi</div>
+  <h1>Che imprenditore sei?<em>Scoprilo in 12 carte.</em></h1>
+  <p>Leggi la carta e rispondi d'istinto: <b>Sì</b> o <b>No</b>. Su telefono puoi anche trascinarla a destra o a sinistra. Alla fine scopri il tuo profilo e la prima mossa per far crescere l'azienda.</p>
+  <div class="chars">
+    <div style="--c:#ff8a7a"><b>Il pompiere</b><span>spegne incendi tutto il giorno</span></div>
+    <div style="--c:#7fb6ff"><b>Il pilota automatico</b><span>va avanti per inerzia</span></div>
+    <div style="--c:#ffc861"><b>Il venditore nato</b><span>fattura tanto, trattiene poco</span></div>
+    <div style="--c:#d3f36b"><b>Il regista</b><span>guida, non insegue</span></div>
+  </div>
+  <button class="go" id="start" type="button">Inizia il gioco →</button>
+  <p class="fine">Gratis · nessun dato richiesto per vedere il risultato</p>
+</section>
+
+<section class="scr" id="s1" aria-live="polite">
+  <div class="top"><span id="cnt">Carta 1 di 12</span><span>Rispondi d'istinto</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="deck" id="deck"></div>
+  <div class="btns"><button class="bno" id="bno" type="button" aria-label="No">✕ No</button><button class="bsi" id="bsi" type="button" aria-label="Sì">✓ Sì</button></div>
+  <p class="tip">Tastiera: freccia ← per No, freccia → per Sì</p>
+</section>
+
+<section class="scr res" id="s2">
+  <div class="kick">Il tuo profilo</div>
+  <div class="badge" id="badge"></div>
+  <div class="mix"><h3>Quanto c'è di ogni profilo in te</h3><div id="mix"></div></div>
+  <div class="box" id="risk"></div>
+  <div class="box" id="move"></div>
+
+  <form class="lead" id="lf" name="gioco" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="gioco">
+    <input type="hidden" name="profilo" id="hp"><input type="hidden" name="punteggi" id="hs"><input type="hidden" name="risposte" id="hr">
+    <p hidden><label>Non compilare<input name="bot-field"></label></p>
+    <h2>Vuoi il piano completo?</h2>
+    <p>Ti mando via email il profilo completo con <b>3 azioni concrete per il 2027</b> pensate per il tuo tipo di imprenditore. Gratis.</p>
+    <label for="ln">Nome</label><input id="ln" name="nome" required autocomplete="given-name">
+    <label for="le">Email</label><input id="le" name="email" type="email" required autocomplete="email">
+    <label for="la">Azienda (facoltativo)</label><input id="la" name="azienda" autocomplete="organization">
+    <label for="lt">Telefono (facoltativo)</label><input id="lt" name="telefono" type="tel" autocomplete="tel">
+    <label class="pv"><input type="checkbox" name="privacy" value="si" required><span>Ho letto l'<a href="/privacy/" target="_blank">informativa privacy</a> e acconsento a essere ricontattato da Steconsult per questa richiesta.</span></label>
+    <button class="go" type="submit">Mandami il piano →</button>
+  </form>
+  <div class="ok" id="ok">Fatto! Controlla la tua email nei prossimi minuti (anche nello spam). Ti scrivo io, Michele.</div>
+
+  <div class="share">
+    <a id="wa" href="#" target="_blank" rel="noopener">Sfida un collega su WhatsApp</a>
+    <button type="button" id="again">Rigioca</button>
+  </div>
+  <p class="more">Vuoi andare più a fondo? <a href="/check-up/test/">Fai il test completo (7 minuti)</a> oppure <a href="/#prenota">prenota una call di 30 minuti</a>.</p>
+</section>
+</main>
+
+<form name="gioco" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="profilo"><input name="punteggi"><textarea name="risposte"></textarea><input name="nome"><input name="email"><input name="azienda"><input name="telefono"><input name="privacy"><input name="bot-field"></form>
+
+<script>
+const P={
+ P:{n:"Il pompiere",c:"#ff8a7a",tag:"Spegni incendi tutto il giorno.",
+    risk:"Tutto passa da te: l'azienda cresce solo quanto cresce il tuo tempo. E il tuo tempo è finito.",
+    move:"Scrivi su un foglio le 10 decisioni che prendi più spesso e scegline 3 da delegare entro un mese, con regole chiare e un limite di spesa."},
+ A:{n:"Il pilota automatico",c:"#7fb6ff",tag:"L'azienda va avanti per inerzia.",
+    risk:"Finché il mercato tiene, va bene. Ma senza numeri e senza rotta te ne accorgi tardi quando qualcosa cambia.",
+    move:"Scegli 5 numeri da guardare ogni lunedì (fatturato contro budget, margine, incassi, scorte, consegne) e mettili su una pagina sola."},
+ V:{n:"Il venditore nato",c:"#ffc861",tag:"Fatturi tanto, trattieni poco.",
+    risk:"Il fatturato cresce, ma sconti, clienti poco redditizi e costi nascosti si mangiano il margine.",
+    move:"Calcola il margine vero per i tuoi primi 20 clienti, dopo sconti, trasporti e tempo dei commerciali. Di solito qualcuno lavora in perdita."},
+ R:{n:"Il regista",c:"#d3f36b",tag:"Guidi l'azienda, non la insegui.",
+    risk:"La base c'è. Il rischio è fermarsi: le aziende ordinate sono quelle che possono crescere più in fretta.",
+    move:"Scrivi il piano dei prossimi 3 anni su una pagina: dove vuoi arrivare, con quali numeri e chi ti serve in squadra per farlo."}
+};
+const C=[
+ ["Il telefono squilla e la risposta è quasi sempre: «chiedi al titolare».",{P:2},{R:1}],
+ ["Sai a memoria il margine dei tuoi 5 clienti più grandi.",{R:2},{A:1,V:1}],
+ ["Il fatturato cresce, ma a fine anno in cassa resta poco.",{V:2},{R:1}],
+ ["Un piano scritto a 3 anni? L'ultima volta… non te la ricordi.",{A:2},{R:1}],
+ ["In ferie rispondi al telefono almeno una volta al giorno.",{P:2},{R:1}],
+ ["Gli sconti li decide chi è in trattativa, caso per caso.",{V:2},{R:1}],
+ ["Ogni lunedì guardi gli stessi 5 numeri dell'azienda.",{R:2},{A:2}],
+ ["Se manca una persona chiave, un reparto si ferma.",{P:1,A:1},{R:1}],
+ ["I nuovi clienti arrivano soprattutto con il passaparola.",{A:1,V:1},{R:1}],
+ ["Hai qualcuno che guida la rete di vendita al posto tuo.",{R:1},{V:1,P:1}],
+ ["Decidi quasi tutto a sensazione, e di solito ci azzecchi.",{V:1,A:1},{R:1}],
+ ["Sai già chi guiderà l'azienda fra 10 anni.",{R:2},{A:1,P:1}]
+];
+const $=id=>document.getElementById(id);
+let i=0,sc,ans,busy=false;
+function show(n){document.querySelectorAll('.scr').forEach((s,k)=>s.classList.toggle('on',k===n));scrollTo({top:0,behavior:'smooth'})}
+function reset(){i=0;sc={P:0,A:0,V:0,R:0};ans=[]}
+function card(k,back){const d=document.createElement('div');d.className='cd'+(back?' back':'');d.innerHTML=`<span class="stamp si">SÌ</span><span class="stamp no">NO</span><div class="n">Carta ${k+1}</div><div class="t">${C[k][0]}</div><div class="h">Sì o no? Rispondi d'istinto.</div>`;return d}
+function render(){const dk=$('deck');dk.innerHTML='';if(i+1<C.length)dk.appendChild(card(i+1,true));const c=card(i,false);dk.appendChild(c);drag(c);$('cnt').textContent=`Carta ${i+1} di ${C.length}`;$('bar').style.width=(i/C.length*100)+'%'}
+function answer(yes){if(busy||i>=C.length)return;busy=true;const c=$('deck').lastChild;const add=C[i][yes?1:2];for(const k in add)sc[k]+=add[k];ans.push((i+1)+'. '+C[i][0]+' → '+(yes?'Sì':'No'));
+ c.style.transform=`translateX(${yes?520:-520}px) rotate(${yes?18:-18}deg)`;c.style.opacity='0';
+ setTimeout(()=>{i++;busy=false;if(i<C.length)render();else result()},280)}
+function drag(c){let x0=null,dx=0;const si=c.querySelector('.si'),no=c.querySelector('.no');
+ c.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'});
+ c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;si.style.opacity=Math.max(0,dx/120);no.style.opacity=Math.max(0,-dx/120)});
+ const end=()=>{if(x0===null)return;x0=null;c.style.transition='';if(Math.abs(dx)>90)answer(dx>0);else{c.style.transform='';si.style.opacity=0;no.style.opacity=0}};
+ c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+function result(){$('bar').style.width='100%';
+ const max={P:7,A:9,V:8,R:15},pct={};for(const k in sc)pct[k]=Math.round(Math.min(1,sc[k]/max[k])*100);
+ let best=Object.keys(pct).sort((a,b)=>pct[b]-pct[a])[0];const p=P[best];
+ document.documentElement.style.setProperty('--c',p.c);
+ $('badge').innerHTML=`<small>Sei…</small><h1>${p.n}</h1><p>${p.tag}</p>`;
+ $('mix').innerHTML=['P','A','V','R'].map(k=>`<div class="row" style="--c:${P[k].c}"><span>${P[k].n}</span><div class="tr"><i data-w="${pct[k]}"></i></div><b>${pct[k]}%</b></div>`).join('');
+ $('risk').innerHTML=`<h3>Il rischio</h3><p>${p.risk}</p>`;$('move').innerHTML=`<h3>La prima mossa</h3><p>${p.move}</p>`;
+ $('hp').value=p.n;$('hs').value=['P','A','V','R'].map(k=>P[k].n+' '+pct[k]+'%').join(' · ');$('hr').value=ans.join('\n');
+ const txt=`Ho fatto il gioco «Che imprenditore sei?» e sono ${p.n.toLowerCase()}. Tu che imprenditore sei? 60 secondi: https://steconsult.it/check-up/gioco/?utm_source=whatsapp&utm_medium=share`;
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+ show(2);setTimeout(()=>document.querySelectorAll('.row i').forEach(e=>e.style.width=e.dataset.w+'%'),60)}
+$('start').onclick=()=>{reset();render();show(1)};
+$('bsi').onclick=()=>answer(true);$('bno').onclick=()=>answer(false);
+addEventListener('keydown',e=>{if(!$('s1').classList.contains('on'))return;if(e.key==='ArrowRight')answer(true);if(e.key==='ArrowLeft')answer(false)});
+$('again').onclick=()=>{reset();render();show(1);$('lf').style.display='';$('ok').style.display='none'};
+$('lf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.style.display='none';$('ok').style.display='block'}
+ catch(err){b.disabled=false;b.textContent='Riprova →'}});
+</script>
+</body>
+</html>

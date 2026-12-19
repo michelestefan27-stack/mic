@@ -56,7 +56,7 @@ export const newId = () => Date.now().toString(36) + "-" + crypto.randomBytes(4)
 
 const clean = (v, max = 4000) => (v == null ? "" : String(v).trim().slice(0, max));
 
-const FONTI = { test: "Test online", checkup: "Richiesta check-up", checklist: "Download checklist", contatti: "Modulo contatti" };
+const FONTI = { gioco: "Gioco «Che imprenditore sei?»", test: "Test online", checkup: "Richiesta check-up", checklist: "Download checklist", contatti: "Modulo contatti" };
 
 export function leadFromForm(formName, d, extra = {}) {
   const now = new Date().toISOString();
