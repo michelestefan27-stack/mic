@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>reel</title><p id="s">...</p>
+<script>
+(async()=>{const s=document.getElementById('s');try{const r=await fetch('/media/reel-consulente.mp4');const b=await r.arrayBuffer();s.textContent='ok '+b.byteLength;
+if(window.opener){window.opener.postMessage({reel:b},'https://adsmanager.facebook.com');s.textContent+=' sent';setTimeout(()=>window.close(),1500);}}catch(e){s.textContent='err '+e.message}})();
+</script>
