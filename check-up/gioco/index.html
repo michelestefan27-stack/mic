@@ -109,34 +109,37 @@ main{max-width:520px;margin:0 auto;padding:0 16px 40px}
 <section class="scr res" id="s2">
   <div class="kick">Il tuo profilo</div>
   <div class="badge" id="badge"></div>
-  <div class="mix"><h3>Quanto c'è di ogni profilo in te</h3><div id="mix"></div></div>
-  <div class="box" id="risk"></div>
-  <div class="box" id="move"></div>
 
   <form class="lead" id="lf" name="gioco" method="POST" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="gioco">
     <input type="hidden" name="profilo" id="hp"><input type="hidden" name="punteggi" id="hs"><input type="hidden" name="risposte" id="hr">
     <p hidden><label>Non compilare<input name="bot-field"></label></p>
-    <h2>Vuoi il piano completo?</h2>
-    <p>Ti mando via email il profilo completo con <b>3 azioni concrete per il 2027</b> pensate per il tuo tipo di imprenditore. Gratis.</p>
+    <h2>Il tuo profilo completo è pronto</h2>
+    <p>Quanto c'è di ogni profilo in te, <b>il rischio principale</b> per la tua azienda e <b>la prima mossa da fare</b>. Lascia i tuoi dati e lo vedi subito, qui sotto. Gratis.</p>
     <label for="ln">Nome</label><input id="ln" name="nome" required autocomplete="given-name">
     <label for="le">Email</label><input id="le" name="email" type="email" required autocomplete="email">
+    <label for="lt">Telefono</label><input id="lt" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" minlength="6">
     <label for="la">Azienda (facoltativo)</label><input id="la" name="azienda" autocomplete="organization">
-    <label for="lt">Telefono (facoltativo)</label><input id="lt" name="telefono" type="tel" autocomplete="tel">
+    <label class="pv"><input type="checkbox" name="chiamata" value="si"><span>Voglio una chiamata di 15 minuti con Michele per commentare il risultato.</span></label>
     <label class="pv"><input type="checkbox" name="privacy" value="si" required><span>Ho letto l'<a href="/privacy/" target="_blank">informativa privacy</a> e acconsento a essere ricontattato da Steconsult per questa richiesta.</span></label>
-    <button class="go" type="submit">Mandami il piano →</button>
+    <button class="go" type="submit">Vedi il mio profilo completo →</button>
   </form>
-  <div class="ok" id="ok">Fatto! Controlla la tua email nei prossimi minuti (anche nello spam). Ti scrivo io, Michele.</div>
 
+  <div id="full" hidden>
+  <div class="ok" id="ok">Grazie! Ecco il tuo profilo completo. Ti ricontatto io, Michele.</div>
+  <div class="mix"><h3>Quanto c'è di ogni profilo in te</h3><div id="mix"></div></div>
+  <div class="box" id="risk"></div>
+  <div class="box" id="move"></div>
   <div class="share">
     <a id="wa" href="#" target="_blank" rel="noopener">Sfida un collega su WhatsApp</a>
     <button type="button" id="again">Rigioca</button>
+  </div>
   </div>
   <p class="more">Vuoi andare più a fondo? <a href="/check-up/test/">Fai il test completo (7 minuti)</a> oppure <a href="/#prenota">prenota una call di 30 minuti</a>.</p>
 </section>
 </main>
 
-<form name="gioco" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="profilo"><input name="punteggi"><textarea name="risposte"></textarea><input name="nome"><input name="email"><input name="azienda"><input name="telefono"><input name="privacy"><input name="bot-field"></form>
+<form name="gioco" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="profilo"><input name="punteggi"><textarea name="risposte"></textarea><input name="nome"><input name="email"><input name="azienda"><input name="telefono"><input name="chiamata"><input name="privacy"><input name="bot-field"></form>
 
 <script>
 const P={
@@ -168,7 +171,7 @@ const C=[
  ["Sai già chi guiderà l'azienda fra 10 anni.",{R:2},{A:1,P:1}]
 ];
 const $=id=>document.getElementById(id);
-let i=0,sc,ans,busy=false;
+let i=0,sc,ans,busy=false,done=false;
 function show(n){document.querySelectorAll('.scr').forEach((s,k)=>s.classList.toggle('on',k===n));scrollTo({top:0,behavior:'smooth'})}
 function reset(){i=0;sc={P:0,A:0,V:0,R:0};ans=[]}
 function card(k,back){const d=document.createElement('div');d.className='cd'+(back?' back':'');d.innerHTML=`<span class="stamp si">SÌ</span><span class="stamp no">NO</span><div class="n">Carta ${k+1}</div><div class="t">${C[k][0]}</div><div class="h">Sì o no? Rispondi d'istinto.</div>`;return d}
@@ -191,13 +194,14 @@ function result(){$('bar').style.width='100%';
  $('hp').value=p.n;$('hs').value=['P','A','V','R'].map(k=>P[k].n+' '+pct[k]+'%').join(' · ');$('hr').value=ans.join('\n');
  const txt=`Ho fatto il gioco «Che imprenditore sei?» e sono ${p.n.toLowerCase()}. Tu che imprenditore sei? 60 secondi: https://steconsult.it/check-up/gioco/?utm_source=whatsapp&utm_medium=share`;
  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
- show(2);setTimeout(()=>document.querySelectorAll('.row i').forEach(e=>e.style.width=e.dataset.w+'%'),60)}
+ show(2);if(done)reveal()}
+function reveal(){$('lf').style.display='none';$('full').hidden=false;$('ok').style.display='block';setTimeout(()=>document.querySelectorAll('.row i').forEach(e=>e.style.width=e.dataset.w+'%'),60)}
 $('start').onclick=()=>{reset();render();show(1)};
 $('bsi').onclick=()=>answer(true);$('bno').onclick=()=>answer(false);
 addEventListener('keydown',e=>{if(!$('s1').classList.contains('on'))return;if(e.key==='ArrowRight')answer(true);if(e.key==='ArrowLeft')answer(false)});
-$('again').onclick=()=>{reset();render();show(1);$('lf').style.display='';$('ok').style.display='none'};
+$('again').onclick=()=>{reset();render();show(1)};
 $('lf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
- try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.style.display='none';$('ok').style.display='block'}
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;done=true;reveal();if(window.fbq)fbq('track','Lead')}
  catch(err){b.disabled=false;b.textContent='Riprova →'}});
 </script>
 </body>
