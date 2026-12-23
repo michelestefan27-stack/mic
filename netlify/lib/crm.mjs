@@ -72,7 +72,7 @@ export function leadFromForm(formName, d, extra = {}) {
     telefono: clean(d.telefono || d.phone_number || d.phone, 60),
     ruolo: clean(d.ruolo || d.job_title, 120),
     citta: clean(d.citta || d.city, 120),
-    messaggio: clean(d.messaggio || d.tema || d.area, 4000),
+    messaggio: clean([d.chiamata ? "VUOLE UNA CHIAMATA di 15 minuti per commentare il risultato." : "", d.messaggio || d.tema || d.area || ""].filter(Boolean).join("\n"), 4000),
     profilo: clean(d.profilo, 200),
     punteggi: clean(d.punteggi, 2000),
     risposte: clean(d.risposte, 8000),
@@ -81,7 +81,7 @@ export function leadFromForm(formName, d, extra = {}) {
     valore: 0,
     prossima: "",
     prossimaNota: "",
-    tag: [],
+    tag: d.chiamata ? ["Vuole chiamata"] : [],
     note: [{ t: now, tipo: "sistema", testo: "Lead arrivato da: " + (FONTI[formName] || formName) }],
   };
   return lead;
