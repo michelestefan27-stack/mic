@@ -4,7 +4,7 @@ Un articolo a settimana, il mercoledì. L'attività programmata prende il primo 
 
 | Data | Rubrica | Titolo | Stato |
 | --- | --- | --- | --- |
-| 2026-12-23 | Vendite | Agenti di commercio: come sceglierli, motivarli e definire le provvigioni | da fare |
+| 2026-12-23 | Vendite | Agenti di commercio: come sceglierli, motivarli e definire le provvigioni | pubblicato |
 | 2026-12-30 | Numeri | Budget aziendale 2027: come costruirlo in una PMI | da fare |
 | 2027-01-06 | Strumenti | Intelligenza artificiale nelle PMI: da dove iniziare senza sprecare soldi | da fare |
 | 2027-01-13 | Operations | Produttività ed efficienza nelle PMI: dove si perdono tempo e margini e come recuperarli | da fare |
