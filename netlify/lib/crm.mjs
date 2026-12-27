@@ -87,8 +87,11 @@ export function leadFromForm(formName, d, extra = {}) {
   return lead;
 }
 
-export async function saveLead(lead) {
-  const s = leadsStore();
+// Le funzioni avviate dai moduli (modalità Lambda) non supportano la consistenza "strong":
+// lì va usato questo archivio, altrimenti il salvataggio fallisce.
+export const leadsStoreForm = () => getStore({ name: "crm-leads", consistency: "eventual" });
+
+export async function saveLead(lead, s = leadsStore()) {
   await s.setJSON("lead/" + lead.id, lead);
   return lead;
 }

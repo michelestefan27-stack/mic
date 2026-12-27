@@ -1,5 +1,5 @@
 import { connectLambda } from "@netlify/blobs";
-import { leadFromForm, saveLead } from "../lib/crm.mjs";
+import { leadFromForm, saveLead, leadsStoreForm } from "../lib/crm.mjs";
 import { sendWelcome } from "../lib/email.mjs";
 
 // Netlify chiama questa funzione a ogni invio verificato (non spam) di un modulo del sito.
@@ -19,10 +19,10 @@ export const handler = async (event) => {
       console.error("email", e);
       lead.note.unshift({ t: new Date().toISOString(), tipo: "sistema", testo: "Email automatica non riuscita: da inviare a mano" });
     }
-    await saveLead(lead);
+    await saveLead(lead, leadsStoreForm());
     return { statusCode: 200, body: "ok" };
   } catch (e) {
     console.error("submission-created", e);
-    return { statusCode: 200, body: "errore" };
+    return { statusCode: 500, body: "errore" };
   }
 };
