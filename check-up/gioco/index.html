@@ -31,9 +31,9 @@ main{max-width:520px;margin:0 auto;padding:0 16px 40px}
 .scr{display:none;animation:in .35s ease}.scr.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .kick{font-size:13px;font-weight:600;color:var(--lime);letter-spacing:.02em;margin:18px 0 10px}
-.intro h1{font-size:clamp(40px,10vw,58px)}.intro h1 em{font-style:normal;color:var(--lime);display:block}
+.intro h1{font-size:clamp(36px,10vw,58px)}.intro h1 em{font-style:normal;color:var(--lime);display:block}
 .intro p{color:#cdd6d9}
-.chars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 26px}
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}
 .chars div{background:var(--dark);padding:14px;border-top:3px solid var(--c)}
 .chars b{display:block;font-size:16px}.chars span{font-size:13px;color:var(--mute)}
 .go{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:58px;border:0;background:var(--lime);color:#141b1f;font:700 18px "Inter Tight",sans-serif;cursor:pointer}
@@ -42,7 +42,7 @@ main{max-width:520px;margin:0 auto;padding:0 16px 40px}
 /* gioco */
 .top{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;font-size:14px;color:var(--mute)}
 .bar{height:6px;background:var(--rule);margin-bottom:18px}.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
-.deck{position:relative;height:min(62vh,440px);touch-action:pan-y;user-select:none}
+.deck{position:relative;height:min(62vh,440px,calc(100vh - 250px));touch-action:pan-y;user-select:none}
 .cd{position:absolute;inset:0;background:var(--dark);border:1px solid var(--rule);padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;will-change:transform;cursor:grab}
 .cd.back{transform:scale(.95) translateY(14px);opacity:.55;pointer-events:none}
 .cd .n{font-size:14px;font-weight:600;color:var(--lime)}
@@ -54,12 +54,13 @@ main{max-width:520px;margin:0 auto;padding:0 16px 40px}
 .btns button{min-height:62px;font:700 20px "Inter Tight",sans-serif;cursor:pointer;border:2px solid;background:transparent}
 .bno{color:var(--red);border-color:var(--red)}.bsi{color:#141b1f;background:var(--lime)!important;border-color:var(--lime)}
 .btns button:active{transform:scale(.97)}
-.tip{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.tip{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}@media(pointer:coarse){.tip{display:none}}
 /* risultato */
-.res .badge{background:var(--c);color:#141b1f;padding:26px 22px;margin:14px 0 18px}
+.res .badge{background:var(--c);color:#141b1f;padding:14px 18px;margin:0 0 12px}
 .res .badge small{font-weight:600;font-size:14px;opacity:.75}
-.res .badge h1{font-size:clamp(38px,10vw,52px);margin:.1em 0 .2em}
-.res .badge p{margin:0;font-size:17px;font-weight:500}
+.res .badge h1{font-size:clamp(32px,8.6vw,46px);margin:.05em 0 .12em}
+.res .badge p{margin:0;font-size:16px;font-weight:500}
+.fin header{padding-block:10px}
 .mix{background:var(--dark);padding:18px 20px;margin-bottom:14px}
 .mix h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:12px}
 .row{display:grid;grid-template-columns:130px 1fr 42px;align-items:center;gap:10px;font-size:14px;margin:7px 0}
@@ -67,15 +68,16 @@ main{max-width:520px;margin:0 auto;padding:0 16px 40px}
 .row b{text-align:right}
 .box{background:var(--dark);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--c)}
 .box h3{font-size:16px;margin-bottom:6px;color:var(--c)}.box p{margin:0;color:#d6dde0}
-.lead{background:var(--ink);color:#141b1f;padding:22px 20px;margin:22px 0 14px}
-.lead h2{font-size:24px;margin-bottom:6px}.lead>p{margin:0 0 14px;color:#3c4a51;font-size:15px}
+.lead{background:var(--ink);color:#141b1f;padding:18px 18px;margin:0 0 14px}
+.lead h2{font-size:23px;margin-bottom:4px}.lead>p{margin:0 0 6px;color:#3c4a51;font-size:15px;line-height:1.4}
 .lead label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:#3c4a51}
 .lead input{width:100%;font:inherit;padding:12px;border:1px solid #c9d0d3;background:#fff;color:#141b1f}
-.lead .pv{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;margin-top:12px}.lead .pv input{width:auto;margin-top:3px}
-.lead .go{margin-top:14px;background:#141b1f;color:var(--lime)}
+.lead .pv{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35;font-weight:400;margin:0;padding:8px 0;min-height:44px;cursor:pointer}.lead .pv input{flex:none;width:24px;height:24px;margin:0;padding:0;accent-color:#141b1f}
+.lead [hidden]{display:none}.rec{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 0;border:1px solid #c9d0d3;border-bottom:0}.rec button{min-height:44px;border:0;background:#dfe5e7;color:#3c4a51;font:600 15px "Inter Tight",sans-serif;cursor:pointer}.rec button[aria-checked=true]{background:#141b1f;color:var(--lime)}.rec+input,.rec+input+input{margin-bottom:6px}
+.lead .go{margin-top:8px;background:#141b1f;color:var(--lime)}
 .ok{display:none;background:var(--lime);color:#141b1f;padding:18px 20px;margin:14px 0;font-weight:600}
 .share{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}
-.share a,.share button{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:600 15px "Inter Tight",sans-serif;text-decoration:none;cursor:pointer}
+.share a,.share button{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:600 15px "Inter Tight",sans-serif;line-height:1.25;text-align:center;padding:8px 10px;text-decoration:none;cursor:pointer}
 .more{font-size:15px;color:var(--mute);text-align:center}.more a{color:var(--lime)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -87,15 +89,15 @@ main{max-width:520px;margin:0 auto;padding:0 16px 40px}
 <section class="scr intro on" id="s0">
   <div class="kick">Il gioco per imprenditori · 60 secondi</div>
   <h1>Che imprenditore sei?<em>Scoprilo in 12 carte.</em></h1>
-  <p>Leggi la carta e rispondi d'istinto: <b>Sì</b> o <b>No</b>. Su telefono puoi anche trascinarla a destra o a sinistra. Alla fine scopri il tuo profilo e la prima mossa per far crescere l'azienda.</p>
+  <p>Sì o no, d'istinto. Alla fine scopri il tuo profilo e la prima mossa per far crescere l'azienda.</p>
+  <button class="go" id="start" type="button">Inizia il gioco →</button>
+  <p class="fine">Gratis · il profilo lo vedi subito; per l'analisi completa ti chiedo il nome e un recapito</p>
   <div class="chars">
     <div style="--c:#ff8a7a"><b>Il pompiere</b><span>spegne incendi tutto il giorno</span></div>
     <div style="--c:#7fb6ff"><b>Il pilota automatico</b><span>va avanti per inerzia</span></div>
     <div style="--c:#ffc861"><b>Il venditore nato</b><span>fattura tanto, trattiene poco</span></div>
     <div style="--c:#d3f36b"><b>Il regista</b><span>guida, non insegue</span></div>
   </div>
-  <button class="go" id="start" type="button">Inizia il gioco →</button>
-  <p class="fine">Gratis · alla fine scopri il tuo profilo; per l'analisi completa ti chiedo nome, email e telefono</p>
 </section>
 
 <section class="scr" id="s1" aria-live="polite">
@@ -107,22 +109,23 @@ main{max-width:520px;margin:0 auto;padding:0 16px 40px}
 </section>
 
 <section class="scr res" id="s2">
-  <div class="kick">Il tuo profilo</div>
   <div class="badge" id="badge"></div>
 
   <form class="lead" id="lf" name="gioco" method="POST" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="gioco">
     <input type="hidden" name="profilo" id="hp"><input type="hidden" name="punteggi" id="hs"><input type="hidden" name="risposte" id="hr">
     <p hidden><label>Non compilare<input name="bot-field"></label></p>
-    <h2>Il tuo profilo completo è pronto</h2>
-    <p>Quanto c'è di ogni profilo in te, <b>il rischio principale</b> per la tua azienda e <b>la prima mossa da fare</b>. Lascia i tuoi dati e lo vedi subito, qui sotto. Gratis.</p>
-    <label for="ln">Nome</label><input id="ln" name="nome" required autocomplete="given-name">
-    <label for="le">Email</label><input id="le" name="email" type="email" required autocomplete="email">
-    <label for="lt">Telefono</label><input id="lt" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" minlength="6">
-    <label for="la">Azienda (facoltativo)</label><input id="la" name="azienda" autocomplete="organization">
-    <label class="pv"><input type="checkbox" name="chiamata" value="si"><span>Voglio una chiamata di 15 minuti con Michele per commentare il risultato.</span></label>
-    <label class="pv"><input type="checkbox" name="privacy" value="si" required><span>Ho letto l'<a href="/privacy/" target="_blank">informativa privacy</a> e acconsento a essere ricontattato da Steconsult per questa richiesta.</span></label>
-    <button class="go" type="submit">Vedi il mio profilo completo →</button>
+    <h2>L'analisi completa è pronta</h2>
+    <p><b>Il rischio</b> per la tua azienda e <b>la prima mossa</b> da fare: li vedi subito, qui sotto.</p>
+    <label for="ln">Nome</label><input id="ln" name="nome" required autocomplete="given-name" enterkeyhint="next">
+    <div class="rec" role="radiogroup" aria-label="Dove ti ricontatto">
+      <button type="button" role="radio" id="rt" aria-checked="true">Telefono</button><button type="button" role="radio" id="re" aria-checked="false">Email</button>
+    </div>
+    <input id="lt" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" minlength="6" aria-label="Telefono" placeholder="Il tuo numero" enterkeyhint="done">
+    <input id="le" name="email" type="email" autocomplete="email" aria-label="Email" placeholder="La tua email" enterkeyhint="done" hidden>
+    <label class="pv"><input type="checkbox" name="privacy" value="si" required><span>Ho letto l'<a href="/privacy/" target="_blank">informativa privacy</a> e acconsento a essere ricontattato da Steconsult.</span></label>
+    <label class="pv"><input type="checkbox" name="chiamata" value="si"><span>Voglio anche una chiamata di 15 minuti con Michele (facoltativo).</span></label>
+    <button class="go" type="submit">Vedi l'analisi completa →</button>
   </form>
 
   <div id="full" hidden>
@@ -172,7 +175,12 @@ const C=[
 ];
 const $=id=>document.getElementById(id);
 let i=0,sc,ans,busy=false,done=false;
-function show(n){document.querySelectorAll('.scr').forEach((s,k)=>s.classList.toggle('on',k===n));scrollTo({top:0,behavior:'smooth'})}
+// Contatore anonimo: solo il nome del passaggio e la provenienza generica. Nessun cookie, nessun dato personale.
+const q=new URLSearchParams(location.search),us=(q.get('utm_source')||'').toLowerCase(),visti={};
+const da=us==='prova'?'prova':(q.has('fbclid')||/^(fb|ig|meta|facebook|instagram|an|msg)/.test(us))?'social':'altro';
+function conta(p){if(visti[p])return;visti[p]=1;const b=JSON.stringify({p,da});try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/conta',b)))fetch('/api/conta',{method:'POST',body:b,keepalive:true}).catch(()=>{})}catch(e){}}
+conta('apre');
+function show(n){document.body.classList.toggle('fin',n===2);document.querySelectorAll('.scr').forEach((s,k)=>s.classList.toggle('on',k===n));scrollTo({top:0,behavior:'smooth'})}
 function reset(){i=0;sc={P:0,A:0,V:0,R:0};ans=[]}
 function card(k,back){const d=document.createElement('div');d.className='cd'+(back?' back':'');d.innerHTML=`<span class="stamp si">SÌ</span><span class="stamp no">NO</span><div class="n">Carta ${k+1}</div><div class="t">${C[k][0]}</div><div class="h">Sì o no? Rispondi d'istinto.</div>`;return d}
 function render(){const dk=$('deck');dk.innerHTML='';if(i+1<C.length)dk.appendChild(card(i+1,true));const c=card(i,false);dk.appendChild(c);drag(c);$('cnt').textContent=`Carta ${i+1} di ${C.length}`;$('bar').style.width=(i/C.length*100)+'%'}
@@ -194,14 +202,17 @@ function result(){$('bar').style.width='100%';
  $('hp').value=p.n;$('hs').value=['P','A','V','R'].map(k=>P[k].n+' '+pct[k]+'%').join(' · ');$('hr').value=ans.join('\n');
  const txt=`Ho fatto il gioco «Che imprenditore sei?» e sono ${p.n.toLowerCase()}. Tu che imprenditore sei? 60 secondi: https://steconsult.it/check-up/gioco/?utm_source=whatsapp&utm_medium=share`;
  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
- show(2);if(done)reveal()}
+ conta('finisce');show(2);if(done)reveal()}
 function reveal(){$('lf').style.display='none';$('full').hidden=false;$('ok').style.display='block';setTimeout(()=>document.querySelectorAll('.row i').forEach(e=>e.style.width=e.dataset.w+'%'),60)}
-$('start').onclick=()=>{reset();render();show(1)};
+$('start').onclick=()=>{conta('inizia');reset();render();show(1)};
 $('bsi').onclick=()=>answer(true);$('bno').onclick=()=>answer(false);
 addEventListener('keydown',e=>{if(!$('s1').classList.contains('on'))return;if(e.key==='ArrowRight')answer(true);if(e.key==='ArrowLeft')answer(false)});
 $('again').onclick=()=>{reset();render();show(1)};
+function recapito(tel){$('rt').setAttribute('aria-checked',tel);$('re').setAttribute('aria-checked',!tel);$('lt').hidden=!tel;$('le').hidden=tel;$('lt').required=tel;$('le').required=!tel;$(tel?'le':'lt').value='';$(tel?'lt':'le').focus()}
+$('rt').onclick=()=>recapito(true);$('re').onclick=()=>recapito(false);
+$('lf').addEventListener('focusin',()=>conta('modulo'));
 $('lf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
- try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;done=true;reveal();if(window.fbq)fbq('track','Lead')}
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;done=true;conta('lascia');reveal();if(window.fbq)fbq('track','Lead')}
  catch(err){b.disabled=false;b.textContent='Riprova →'}});
 </script>
 </body>

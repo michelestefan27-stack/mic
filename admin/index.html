@@ -46,6 +46,12 @@ main{padding:20px 22px 60px;max-width:1500px;margin:0 auto}
 .kpi small{color:var(--mute);font-size:12px}
 .kpi div{font-size:26px;font-weight:600;letter-spacing:-.02em}
 .kpi.alert div{color:var(--red)}
+.fun{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:18px}
+.fun.hide{display:none}.fun h3{margin:0 0 2px;font-size:16px}.fun>p{margin:0 0 12px;color:var(--mute);font-size:13px}
+.fun .fr{display:grid;grid-template-columns:minmax(120px,190px) 1fr 92px;gap:12px;align-items:center;font-size:14px;margin:7px 0}
+.fun .ft{height:10px;background:var(--rule);border-radius:5px;overflow:hidden}.fun .ft i{display:block;height:100%;background:var(--lime);border-radius:5px}
+.fun .fr b{text-align:right;font-variant-numeric:tabular-nums}.fun .fr b small{color:var(--mute);font-weight:400}
+.fun .fh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.fun select{width:auto}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .bar input{max-width:280px}
 .bar select{width:auto}
@@ -125,6 +131,7 @@ td .sub{color:var(--mute);font-size:13px}
   </header>
   <main>
     <div class="kpis" id="kpis"></div>
+    <section class="fun hide" id="fun"></section>
     <div class="bar">
       <div class="seg"><button data-v="lista" class="on">Lista</button><button data-v="pipeline">Pipeline</button></div>
       <input id="q" placeholder="Cerca nome, azienda, email…">
@@ -173,7 +180,16 @@ $("#bPw").onclick=()=>openPw();
 
 /* ---------- dati ---------- */
 async function start(){showGate(false);await load()}
-async function load(){const j=await api("leads");LEADS=j.leads;STATI=j.stati;fillFilters();render()}
+async function load(){const j=await api("leads");LEADS=j.leads;STATI=j.stati;fillFilters();render();api("conta").then(c=>{GIORNI=c.giorni;funnel()}).catch(()=>{})}
+let GIORNI={},FDA="social";
+const FNOMI={apre:"Aprono il gioco",inizia:"Iniziano",finisce:"Finiscono le 12 carte",modulo:"Toccano il modulo",lascia:"Lasciano il contatto"};
+function funnel(){
+  const tot={};let dal="";for(const g of Object.keys(GIORNI).sort())for(const da in GIORNI[g]){if(da==="prova"||(FDA!=="tutti"&&da!==FDA))continue;dal=dal||g;for(const p in GIORNI[g][da])tot[p]=(tot[p]||0)+GIORNI[g][da][p]}
+  const b=tot.apre||0,f=$("#fun");f.classList.remove("hide");
+  f.innerHTML=`<div class="fh"><div><h3>Gioco: dove si fermano</h3></div><select id="fDa" aria-label="Provenienza"><option value="social">Da Facebook e Instagram</option><option value="tutti">Tutti</option></select></div><p>${b?"Dal "+fmtD(dal)+". Conteggio anonimo, senza cookie: chi ricarica la pagina viene contato di nuovo.":"Ancora nessuna visita contata da questa provenienza."}</p>`+
+    Object.keys(FNOMI).map(p=>{const n=tot[p]||0,pc=b?Math.min(100,Math.round(n/b*100)):0;return `<div class="fr"><span>${FNOMI[p]}</span><div class="ft"><i style="width:${pc}%"></i></div><b>${n} <small>${b?pc+"%":""}</small></b></div>`}).join("");
+  $("#fDa").value=FDA;$("#fDa").onchange=e=>{FDA=e.target.value;funnel()}
+}
 function fillFilters(){
   const st=$("#fSt"),v=st.value;st.innerHTML='<option value="">Tutti gli stati</option>'+STATI.map(s=>`<option>${s}</option>`).join("");st.value=v;
   const fo=$("#fFo"),w=fo.value,fonti=[...new Set(LEADS.map(l=>l.fonte))].sort();fo.innerHTML='<option value="">Tutte le fonti</option>'+fonti.map(s=>`<option>${esc(s)}</option>`).join("");fo.value=w;

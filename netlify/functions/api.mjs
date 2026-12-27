@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import {
   SETUP_HASH, STATI, json, sha256, hashPassword, checkPassword, signSession, verifySession,
-  getCookie, authStore, leadsStore, allLeads, saveLead, leadFromForm,
+  getCookie, authStore, leadsStore, allLeads, saveLead, leadFromForm, PASSI, contaPasso, leggiPassi,
 } from "../lib/crm.mjs";
 
 const COOKIE = "stc_admin";
@@ -68,6 +68,14 @@ export default async (req, context) => {
 
   if (path === "logout") return json({ ok: true }, 200, { "set-cookie": cookie("", 0) });
 
+  // --- contatore anonimo del gioco: pubblico, accetta solo i passaggi previsti
+  if (path === "conta" && method === "POST") {
+    const sito = req.headers.get("sec-fetch-site");
+    if (!PASSI.includes(body.p) || (sito && sito !== "same-origin")) return json({ errore: "Non valido" }, 400);
+    await contaPasso(body.p, ["social", "prova"].includes(body.da) ? body.da : "altro");
+    return new Response(null, { status: 204 });
+  }
+
   // --- da qui in poi serve l'accesso
   if (!(await isLogged(req))) return json({ errore: "Non autorizzato" }, 401);
 
@@ -80,6 +88,8 @@ export default async (req, context) => {
     await authStore().setJSON("admin", a);
     return json({ ok: true }, 200, { "set-cookie": cookie(signSession(a.secret), 30 * 86400) });
   }
+
+  if (path === "conta" && method === "GET") return json({ passi: PASSI, giorni: await leggiPassi() });
 
   if (path === "leads" && method === "GET") return json({ leads: await allLeads(), stati: STATI });
 

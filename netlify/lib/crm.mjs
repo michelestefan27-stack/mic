@@ -102,3 +102,23 @@ export async function allLeads() {
   const out = await Promise.all(blobs.map((b) => s.get(b.key, { type: "json" })));
   return out.filter(Boolean).sort((a, b) => (a.creato < b.creato ? 1 : -1));
 }
+
+// Contatore anonimo del gioco: un segno per ogni passaggio, senza cookie, IP o altri dati di chi gioca.
+export const PASSI = ["apre", "inizia", "finisce", "modulo", "lascia"];
+const contaStore = () => getStore({ name: "conta-gioco" });
+const giornoIT = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+
+export async function contaPasso(passo, da) {
+  await contaStore().set(`${giornoIT()}/${da}/${passo}/${crypto.randomBytes(8).toString("hex")}`, "1");
+}
+
+export async function leggiPassi() {
+  const { blobs } = await contaStore().list();
+  const g = {};
+  for (const { key } of blobs) {
+    const [giorno, da, passo] = key.split("/");
+    if (!PASSI.includes(passo)) continue;
+    ((g[giorno] ||= {})[da] ||= {})[passo] = (g[giorno][da][passo] || 0) + 1;
+  }
+  return g;
+}
