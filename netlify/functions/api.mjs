@@ -72,7 +72,8 @@ export default async (req, context) => {
   if (path === "conta" && method === "POST") {
     const sito = req.headers.get("sec-fetch-site");
     if (!PASSI.includes(body.p) || (sito && sito !== "same-origin")) return json({ errore: "Non valido" }, 400);
-    await contaPasso(body.p, ["social", "prova"].includes(body.da) ? body.da : "altro");
+    // "social2": visite da Facebook/Instagram dopo il cambio di pubblico del 28/12/2026 (prima erano quasi tutte over 65)
+    await contaPasso(body.p, body.da === "social" ? "social2" : body.da === "prova" ? "prova" : "altro");
     return new Response(null, { status: 204 });
   }
 

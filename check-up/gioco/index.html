@@ -24,14 +24,14 @@ html,body{height:100%}
 body{margin:0;background:var(--dark2);color:var(--ink);font:17px/1.5 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-weight:600;line-height:1.08;margin:0 0 .5em;letter-spacing:-.025em}
 a{color:inherit}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px max(5vw,16px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
 .logo{font-size:21px;letter-spacing:-.03em;text-decoration:none;font-weight:500}.logo b{font-weight:700}.logo i{display:inline-block;width:8px;height:8px;background:var(--lime);margin-left:2px}.lsc{font-size:.68em;font-weight:500;color:#777;margin-left:8px;letter-spacing:0}@media(max-width:420px){.lsc{display:none}}
 header small{color:var(--mute);font-size:14px}
 html{overflow-x:clip}main{max-width:520px;margin:0 auto;padding:0 16px 40px;overflow-x:clip}
 .scr{display:none;animation:in .35s ease}.scr.on{display:block}.scr.intro{animation:none}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .kick{font-size:13px;font-weight:600;color:var(--lime);letter-spacing:.02em;margin:18px 0 10px}
-.intro h1{font-size:clamp(36px,10vw,58px)}.intro h1 em{font-style:normal;color:var(--lime);display:block}
+.intro h1{font-size:clamp(25px,6.9vw,34px);margin:0 0 10px;line-height:1.12}.intro h1 em{font-style:normal;color:var(--lime);display:block}
 .intro p{color:#cdd6d9}
 .chars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}
 .chars div{background:var(--dark);padding:14px;border-top:3px solid var(--c)}
@@ -40,17 +40,17 @@ html{overflow-x:clip}main{max-width:520px;margin:0 auto;padding:0 16px 40px;over
 .go:active{transform:scale(.98)}
 .fine{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
 /* gioco */
-.top{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;font-size:14px;color:var(--mute)}
-.bar{height:6px;background:var(--rule);margin-bottom:18px}.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
-.deck{position:relative;height:min(62vh,440px,calc(100vh - 250px));touch-action:pan-y;user-select:none}
-.cd{position:absolute;inset:0;background:var(--dark);border:1px solid var(--rule);padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;will-change:transform;cursor:grab}
+.top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 8px;font-size:14px;color:var(--mute)}
+.bar{height:6px;background:var(--rule);margin-bottom:14px}.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.deck{position:relative;height:clamp(190px,calc(100vh - 345px),380px);height:clamp(190px,calc(100svh - 345px),380px);touch-action:pan-y;user-select:none}
+.cd{position:absolute;inset:0;background:var(--dark);border:1px solid var(--rule);padding:clamp(16px,3vh,28px) 22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;will-change:transform;cursor:grab}
 .cd.back{transform:scale(.95) translateY(14px);opacity:.55;pointer-events:none}
 .cd .n{font-size:14px;font-weight:600;color:var(--lime)}
 .cd .t{font-size:clamp(25px,6.4vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
 .cd .h{font-size:14px;color:var(--mute)}
 .stamp{position:absolute;top:24px;padding:6px 14px;font-weight:800;font-size:22px;border:3px solid;opacity:0;transform:rotate(-10deg)}
 .stamp.si{right:22px;color:var(--lime)}.stamp.no{left:22px;color:var(--red);transform:rotate(10deg)}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.btns{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .btns button{min-height:62px;font:700 20px "Inter Tight",sans-serif;cursor:pointer;border:2px solid;background:transparent}
 .bno{color:var(--red);border-color:var(--red)}.bsi{color:#141b1f;background:var(--lime)!important;border-color:var(--lime)}
 .btns button:active{transform:scale(.97)}
@@ -86,11 +86,13 @@ html{overflow-x:clip}main{max-width:520px;margin:0 auto;padding:0 16px 40px;over
 <header><a class="logo" href="/">Michele <b>Stefan</b><i></i><span class="lsc">– Steconsult</span></a></header>
 <main>
 
-<section class="scr intro on" id="s0">
-  <div class="kick">Il gioco per imprenditori · 60 secondi</div>
-  <h1>Che imprenditore sei?<em>Scoprilo in 12 carte.</em></h1>
-  <p>Sì o no, d'istinto. Alla fine scopri il tuo profilo e la prima mossa per far crescere l'azienda.</p>
-  <button class="go" id="start" type="button">Inizia il gioco →</button>
+<section class="scr intro on" id="s1" aria-live="polite">
+  <h1>Che imprenditore sei? <em>Scoprilo in 12 carte.</em></h1>
+  <div class="top"><span id="cnt">Carta 1 di 12</span><span>60 secondi</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="deck" id="deck"></div>
+  <div class="btns"><button class="bno" id="bno" type="button" aria-label="No">✕ No</button><button class="bsi" id="bsi" type="button" aria-label="Sì">✓ Sì</button></div>
+  <div id="info">
   <p class="fine">Gratis · il profilo lo vedi subito; per l'analisi completa ti chiedo il nome e un recapito</p>
   <div class="chars">
     <div style="--c:#ff8a7a"><b>Il pompiere</b><span>spegne incendi tutto il giorno</span></div>
@@ -98,14 +100,7 @@ html{overflow-x:clip}main{max-width:520px;margin:0 auto;padding:0 16px 40px;over
     <div style="--c:#ffc861"><b>Il venditore nato</b><span>fattura tanto, trattiene poco</span></div>
     <div style="--c:#d3f36b"><b>Il regista</b><span>guida, non insegue</span></div>
   </div>
-</section>
-
-<section class="scr" id="s1" aria-live="polite">
-  <div class="top"><span id="cnt">Carta 1 di 12</span><span>Rispondi d'istinto</span></div>
-  <div class="bar"><i id="bar"></i></div>
-  <div class="deck" id="deck"></div>
-  <div class="btns"><button class="bno" id="bno" type="button" aria-label="No">✕ No</button><button class="bsi" id="bsi" type="button" aria-label="Sì">✓ Sì</button></div>
-  <p class="tip">Tastiera: freccia ← per No, freccia → per Sì</p>
+  </div>
 </section>
 
 <section class="scr res" id="s2">
@@ -180,11 +175,11 @@ const q=new URLSearchParams(location.search),us=(q.get('utm_source')||'').toLowe
 const da=us==='prova'?'prova':(q.has('fbclid')||/^(fb|ig|meta|facebook|instagram|an|msg)/.test(us))?'social':'altro';
 function conta(p){if(visti[p])return;visti[p]=1;const b=JSON.stringify({p,da});try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/conta',b)))fetch('/api/conta',{method:'POST',body:b,keepalive:true}).catch(()=>{})}catch(e){}}
 conta('apre');
-function show(n){document.body.classList.toggle('fin',n===2);document.querySelectorAll('.scr').forEach((s,k)=>s.classList.toggle('on',k===n));scrollTo({top:0,behavior:'smooth'})}
+function show(n){document.body.classList.toggle('fin',n===2);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s'+n));scrollTo({top:0,behavior:'smooth'})}
 function reset(){i=0;sc={P:0,A:0,V:0,R:0};ans=[]}
 function card(k,back){const d=document.createElement('div');d.className='cd'+(back?' back':'');d.innerHTML=`<span class="stamp si">SÌ</span><span class="stamp no">NO</span><div class="n">Carta ${k+1}</div><div class="t">${C[k][0]}</div><div class="h">Sì o no? Rispondi d'istinto.</div>`;return d}
 function render(){const dk=$('deck');dk.innerHTML='';if(i+1<C.length)dk.appendChild(card(i+1,true));const c=card(i,false);dk.appendChild(c);drag(c);$('cnt').textContent=`Carta ${i+1} di ${C.length}`;$('bar').style.width=(i/C.length*100)+'%'}
-function answer(yes){if(busy||i>=C.length)return;busy=true;const c=$('deck').lastChild;const add=C[i][yes?1:2];for(const k in add)sc[k]+=add[k];ans.push((i+1)+'. '+C[i][0]+' → '+(yes?'Sì':'No'));
+function answer(yes){if(busy||i>=C.length)return;busy=true;conta('inizia');$('info').hidden=true;const c=$('deck').lastChild;const add=C[i][yes?1:2];for(const k in add)sc[k]+=add[k];ans.push((i+1)+'. '+C[i][0]+' → '+(yes?'Sì':'No'));
  c.style.transform=`translateX(${yes?520:-520}px) rotate(${yes?18:-18}deg)`;c.style.opacity='0';
  setTimeout(()=>{i++;busy=false;if(i<C.length)render();else result()},280)}
 function drag(c){let x0=null,dx=0;const si=c.querySelector('.si'),no=c.querySelector('.no');
@@ -204,10 +199,10 @@ function result(){$('bar').style.width='100%';
  $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
  conta('finisce');show(2);if(done)reveal()}
 function reveal(){$('lf').style.display='none';$('full').hidden=false;$('ok').style.display='block';setTimeout(()=>document.querySelectorAll('.row i').forEach(e=>e.style.width=e.dataset.w+'%'),60)}
-$('start').onclick=()=>{conta('inizia');reset();render();show(1)};
 $('bsi').onclick=()=>answer(true);$('bno').onclick=()=>answer(false);
 addEventListener('keydown',e=>{if(!$('s1').classList.contains('on'))return;if(e.key==='ArrowRight')answer(true);if(e.key==='ArrowLeft')answer(false)});
 $('again').onclick=()=>{reset();render();show(1)};
+reset();render();
 function recapito(tel){$('rt').setAttribute('aria-checked',tel);$('re').setAttribute('aria-checked',!tel);$('lt').hidden=!tel;$('le').hidden=tel;$('lt').required=tel;$('le').required=!tel;$(tel?'le':'lt').value='';$(tel?'lt':'le').focus()}
 $('rt').onclick=()=>recapito(true);$('re').onclick=()=>recapito(false);
 $('lf').addEventListener('focusin',()=>conta('modulo'));

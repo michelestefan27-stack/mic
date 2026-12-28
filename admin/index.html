@@ -181,12 +181,12 @@ $("#bPw").onclick=()=>openPw();
 /* ---------- dati ---------- */
 async function start(){showGate(false);await load()}
 async function load(){const j=await api("leads");LEADS=j.leads;STATI=j.stati;fillFilters();render();api("conta").then(c=>{GIORNI=c.giorni;funnel()}).catch(()=>{})}
-let GIORNI={},FDA="social";
-const FNOMI={apre:"Aprono il gioco",inizia:"Iniziano",finisce:"Finiscono le 12 carte",modulo:"Toccano il modulo",lascia:"Lasciano il contatto"};
+let GIORNI={},FDA="social2";
+const FNOMI={apre:"Aprono il gioco",inizia:"Rispondono alla prima carta",finisce:"Finiscono le 12 carte",modulo:"Toccano il modulo",lascia:"Lasciano il contatto"};
 function funnel(){
   const tot={};let dal="";for(const g of Object.keys(GIORNI).sort())for(const da in GIORNI[g]){if(da==="prova"||(FDA!=="tutti"&&da!==FDA))continue;dal=dal||g;for(const p in GIORNI[g][da])tot[p]=(tot[p]||0)+GIORNI[g][da][p]}
   const b=tot.apre||0,f=$("#fun");f.classList.remove("hide");
-  f.innerHTML=`<div class="fh"><div><h3>Gioco: dove si fermano</h3></div><select id="fDa" aria-label="Provenienza"><option value="social">Da Facebook e Instagram</option><option value="tutti">Tutti</option></select></div><p>${b?"Dal "+fmtD(dal)+". Conteggio anonimo, senza cookie: chi ricarica la pagina viene contato di nuovo.":"Ancora nessuna visita contata da questa provenienza."}</p>`+
+  f.innerHTML=`<div class="fh"><div><h3>Gioco: dove si fermano</h3></div><select id="fDa" aria-label="Provenienza"><option value="social2">Facebook e Instagram, nuovo pubblico</option><option value="social">Facebook e Instagram, fino al 28/12</option><option value="tutti">Tutti</option></select></div><p>${b?"Dal "+fmtD(dal)+". Conteggio anonimo, senza cookie: chi ricarica la pagina viene contato di nuovo.":"Ancora nessuna visita contata da questa provenienza."}</p>`+
     Object.keys(FNOMI).map(p=>{const n=tot[p]||0,pc=b?Math.min(100,Math.round(n/b*100)):0;return `<div class="fr"><span>${FNOMI[p]}</span><div class="ft"><i style="width:${pc}%"></i></div><b>${n} <small>${b?pc+"%":""}</small></b></div>`}).join("");
   $("#fDa").value=FDA;$("#fDa").onchange=e=>{FDA=e.target.value;funnel()}
 }
