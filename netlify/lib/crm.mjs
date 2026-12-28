@@ -104,7 +104,7 @@ export async function allLeads() {
 }
 
 // Contatore anonimo del gioco: un segno per ogni passaggio, senza cookie, IP o altri dati di chi gioca.
-export const PASSI = ["apre", "inizia", "finisce", "modulo", "lascia"];
+export const PASSI = ["apre", "guarda", "resta", "inizia", "finisce", "modulo", "lascia"];
 const contaStore = () => getStore({ name: "conta-gioco" });
 const giornoIT = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
 

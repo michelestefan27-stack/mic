@@ -175,6 +175,8 @@ const q=new URLSearchParams(location.search),us=(q.get('utm_source')||'').toLowe
 const da=us==='prova'?'prova':(q.has('fbclid')||/^(fb|ig|meta|facebook|instagram|an|msg)/.test(us))?'social':'altro';
 function conta(p){if(visti[p])return;visti[p]=1;const b=JSON.stringify({p,da});try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/conta',b)))fetch('/api/conta',{method:'POST',body:b,keepalive:true}).catch(()=>{})}catch(e){}}
 conta('apre');
+// Secondi con la pagina davvero davanti agli occhi: distingue chi la guarda da chi ci finisce per sbaglio.
+let sec=0;const tic=setInterval(()=>{if(document.visibilityState!=='visible')return;sec++;if(sec===3)conta('guarda');if(sec===10){conta('resta');clearInterval(tic)}},1000);
 function show(n){document.body.classList.toggle('fin',n===2);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s'+n));scrollTo({top:0,behavior:'smooth'})}
 function reset(){i=0;sc={P:0,A:0,V:0,R:0};ans=[]}
 function card(k,back){const d=document.createElement('div');d.className='cd'+(back?' back':'');d.innerHTML=`<span class="stamp si">SÌ</span><span class="stamp no">NO</span><div class="n">Carta ${k+1}</div><div class="t">${C[k][0]}</div><div class="h">Sì o no? Rispondi d'istinto.</div>`;return d}

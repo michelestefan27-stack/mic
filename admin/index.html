@@ -182,7 +182,7 @@ $("#bPw").onclick=()=>openPw();
 async function start(){showGate(false);await load()}
 async function load(){const j=await api("leads");LEADS=j.leads;STATI=j.stati;fillFilters();render();api("conta").then(c=>{GIORNI=c.giorni;funnel()}).catch(()=>{})}
 let GIORNI={},FDA="social2";
-const FNOMI={apre:"Aprono il gioco",inizia:"Rispondono alla prima carta",finisce:"Finiscono le 12 carte",modulo:"Toccano il modulo",lascia:"Lasciano il contatto"};
+const FNOMI={apre:"Aprono il gioco",guarda:"Restano almeno 3 secondi",resta:"Restano almeno 10 secondi",inizia:"Rispondono alla prima carta",finisce:"Finiscono le 12 carte",modulo:"Toccano il modulo",lascia:"Lasciano il contatto"};
 function funnel(){
   const tot={};let dal="";for(const g of Object.keys(GIORNI).sort())for(const da in GIORNI[g]){if(da==="prova"||(FDA!=="tutti"&&da!==FDA))continue;dal=dal||g;for(const p in GIORNI[g][da])tot[p]=(tot[p]||0)+GIORNI[g][da][p]}
   const b=tot.apre||0,f=$("#fun");f.classList.remove("hide");
